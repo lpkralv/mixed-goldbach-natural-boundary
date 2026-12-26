@@ -1,0 +1,13 @@
+import GoldbachBoundaries.ResidueClass.MixedBoundary
+
+#print axioms GoldbachBoundaries.ResidueClass.mixedGoldbach_natural_boundary
+#print axioms GoldbachBoundaries.ResidueClass.one_two_mod_five_Goldbach_boundary
+#print axioms GoldbachBoundaries.ResidueClass.smoothedAt_explicit_formula
+#print axioms GoldbachBoundaries.ResidueClass.mixedPhi2_continues
+#print axioms GoldbachBoundaries.ResidueClass.isNaturalBoundary_mixedPhi2Continuation
+#print axioms GoldbachBoundaries.ResidueClass.normalized_im_bKer_ratio_le_gap
+#print axioms GoldbachBoundaries.ResidueClass.exists_mixedOrientedContribution_add_ne_zero
+#print axioms GoldbachBoundaries.ResidueClass.exists_nearby_nonzero_mixed_atom
+
+#check GoldbachBoundaries.ResidueClass.mixedGoldbach_natural_boundary
+#check GoldbachBoundaries.ResidueClass.one_two_mod_five_Goldbach_boundary
