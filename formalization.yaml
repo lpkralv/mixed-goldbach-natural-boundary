@@ -13,7 +13,7 @@ project:
   responsible_maintainers: ["Louis P. Slothouber"]
 classification:
   arxiv: [math.NT]
-  msc2020: ["11M06", "11P32", "30B40"]
+  msc2020: ["11M26", "11M32", "11P32", "30B40"]
 sources:
   - title: "Natural boundaries for mixed Goldbach series with two contributing zero pairs"
     authors: ["Louis P. Slothouber"]
