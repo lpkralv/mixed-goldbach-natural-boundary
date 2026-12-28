@@ -1,12 +1,14 @@
-import GoldbachBoundaries.PhiR.Proof.M1Mellin
+module
 
-/-! Filler C: `RR_bounded_halfStrip` (M4). Half-strip bounds for the remainder of FF4-15.1.
+public import GoldbachBoundaries.PhiR.Proof.M1Mellin
 
+/-!
 On `a ≤ σ ≤ r + 2` the closed rectangle is compact and inside `σ > r - 3/2`, where `R` is continuous. On `σ ≥ r + 2`,
 `R = RRraw r = Φ_r - (three terms)` (the identity of `PhiR_eq_explicit`), and every Dirichlet series there is bounded by its absolute
-series at the left edge (`Φ_r` at `r + 2`, `ζ` and `ζ'/ζ` at `3`, `Φ₂` at `4`), while `|1/P_j(s)| ≤ 1`. -/
+series at the left edge (`Φ_r` at `r + 2`, `ζ` and `ζ'/ζ` at `3`, `Φ₂` at `4`), while `|1/P_j(s)| ≤ 1`.
+-/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 
@@ -119,7 +121,7 @@ theorem norm_div_polyP_le (x : ℂ) {j : ℕ} {s : ℂ} (hs : (j : ℝ) + 1 ≤ 
   rw [norm_div]
   exact div_le_self (norm_nonneg _) (one_le_norm_polyP hs)
 
-/-- **Half-strip bounds for the remainder** (FF4-15.1's last clause; no further RH use). -/
+
 theorem RR_bounded_halfStrip' {r : ℕ} (hr : 2 ≤ r) {R : ℂ → ℂ}
     (hR : DifferentiableOn ℂ R (halfPlane ((r : ℝ) - 3 / 2)))
     (hRR : ∀ s ∈ halfPlane ((r : ℝ) - 3 / 2), s ≠ (r : ℂ) → R s = RRraw r s) {a : ℝ}

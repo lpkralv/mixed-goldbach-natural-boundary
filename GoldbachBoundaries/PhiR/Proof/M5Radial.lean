@@ -1,21 +1,16 @@
-import GoldbachBoundaries.PhiR.Proof.M3Boundary
-import GoldbachBoundaries.PhiR.Fill.riemannZeta_ne_zero_of_re_eq_zero
-import GoldbachBoundaries.PhiR.Fill.tendsto_eta_Phi2c
-import GoldbachBoundaries.PhiR.Fill.analyticAt_phiRRest_line
+module
+
+public import GoldbachBoundaries.PhiR.Proof.M3Boundary
+public import GoldbachBoundaries.PhiR.Fill.riemannZeta_ne_zero_of_re_eq_zero
+public import GoldbachBoundaries.PhiR.Fill.tendsto_eta_Phi2c
+public import GoldbachBoundaries.PhiR.Fill.analyticAt_phiRRest_line
 
 /-!
-# A4-15, M5: the radial limit FF4-15.3 (optional)
-
-Plan: `PHIR-PLAN.md` §3, M5. For `τ ≠ 0`, `η Φ_r(r - 1 + iτ + η) → C(r,2) μ{τ}/Γ(r - 1 + iτ)` as `η → 0+`, where
-`μ{τ} = Phi2Proof.pairAtom τ` (FF4-13.1). From `PhiRc = rest + f₄ · Phi2c(· - r + 2)`: `rest` is analytic at
-`r - 1 + iτ` (`ζ(iτ) ≠ 0` and `Γ` has no pole at `iτ`), `f₄(r - 1 + iτ) = C(r,2) Γ(1 + iτ)/Γ(r - 1 + iτ)`, and
-`η Phi2c(1 + iτ + η) → μ{τ}/Γ(1 + iτ)` (`Phi2Proof.tendsto_eta_Hphi2`, `phi2Main` analytic at `1 + iτ`).
-
 Lemmas proved in `Fill/`: `riemannZeta_ne_zero_of_re_eq_zero`, `tendsto_eta_Phi2c`, `analyticAt_phiRRest_line`.
 Real proof: `tendsto_eta_PhiRc`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 
@@ -46,9 +41,8 @@ theorem analyticAt_phiRRest_line (hRH : RiemannHypothesis) {r : ℕ} (hr : 2 ≤
     AnalyticAt ℂ (phiRRest r) ((r : ℂ) - 1 + τ * I) :=
   FillB.analyticAt_phiRRest_line' hRH hr hτ
 
-/-- **FF4-15.3, the radial limit** (RH, (Z2), (Z3)), `τ ≠ 0`: `η PhiRc(r - 1 + iτ + η) → C(r,2) μ{τ}/Γ(r - 1 + iτ)`.
-Real proof: `rest` is continuous at `s₀ = r - 1 + iτ`, so `η rest → 0`; `f₄ → f₄(s₀)`; `tendsto_eta_Phi2c`; and
-`f₄(s₀) · μ{τ}/Γ(1 + iτ) = C(r,2) μ{τ}/Γ(s₀)`. -/
+
+
 theorem tendsto_eta_PhiRc (hRH : RiemannHypothesis) (hZ2 : Z2) (hZ3 : Z3) {r : ℕ} (hr : 2 ≤ r) {τ : ℝ}
     (hτ : τ ≠ 0) :
     Tendsto (fun η : ℝ => (η : ℂ) * PhiRc r ((r : ℂ) - 1 + τ * I + η)) (𝓝[>] 0)

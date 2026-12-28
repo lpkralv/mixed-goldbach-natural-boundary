@@ -1,14 +1,21 @@
-import GoldbachBoundaries.ResidueClass.MixedSeries
-import GoldbachBoundaries.ResidueClass.MixedWeights
-import GoldbachBoundaries.ResidueClass.ContourBounds
+module
+public import Batteries.Tactic.OpenPrivate
+import all GoldbachBoundaries.ResidueClass.ContourBounds
+import all GoldbachBoundaries.ResidueClass.Zeros
+
+public import GoldbachBoundaries.ResidueClass.MixedSeries
+public import GoldbachBoundaries.ResidueClass.MixedWeights
+public import GoldbachBoundaries.ResidueClass.ContourBounds
 
 /-! # The analytic inputs to the mixed residue-class contour shift -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Set MeasureTheory
 
 namespace GoldbachBoundaries.ResidueClass
+open private hasResidue_negLogDeriv_lFunction hasResidue_negLogDeriv_lFunction_one from GoldbachBoundaries.ResidueClass.Zeros
+open private norm_eulerCorrection_le from GoldbachBoundaries.ResidueClass.ContourBounds
 
 variable {q : ℕ} [NeZero q] (a : ZMod q)
 

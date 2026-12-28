@@ -1,10 +1,9 @@
-import GoldbachBoundaries.Defs
+module
+
+public import GoldbachBoundaries.Defs
 
 /-!
 # Definitions for paper 2 (T without RH, and natural boundaries of a class of double prime series)
-
-A4-12 Milestone P2-1. Source: the earlier Goldbach manuscript, which inputs
-`prelim-T.tex`, `sec-T.tex`, `sec-class.tex` and `app-geometry.tex`.
 
 Paper 1's definitions are reused, not redefined: `P`, `Q`, `G`, `T`, `NontrivialZeros`, `zetaMult`, `mu`,
 `PoleSetQ` (the paper's `Σ_Q`, which is the same set as paper 1's `Σ`), `catalogue`, `HasCatalogueValues`,
@@ -25,7 +24,7 @@ boundaries compare functions off a discrete set. A pointwise formula is asserted
 function in it is analytic.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 
@@ -84,9 +83,8 @@ def Bsup : ℝ := sSup (re '' NontrivialZeros)
 infimum is over a set bounded below by `0`. -/
 def Binf : ℝ := ⨅ t : ℝ, sSup (re '' {ρ | ρ ∈ NontrivialZeros ∧ t ≤ |ρ.im|})
 
-/-- `(H_∞)`, in the paper's gloss "for every `δ > 0` only finitely many zeros have `β > 1/2 + δ`". This is
-equivalent to `B_∞ = 1/2` once there are infinitely many zeros with `β ≥ 1/2` (Lemma `nr:lem:B`(i)); see
-`STATEMENTS-REVIEW-P2.md`, choice 3. -/
+
+
 def Hinf : Prop := ∀ δ : ℝ, 0 < δ → {ρ | ρ ∈ NontrivialZeros ∧ 1 / 2 + δ < ρ.re}.Finite
 
 /-- The property of `T` in `nr:prop:dichotomy`(i): "`T` is meromorphic on `ℍ` with `σ = 1` as a natural boundary in

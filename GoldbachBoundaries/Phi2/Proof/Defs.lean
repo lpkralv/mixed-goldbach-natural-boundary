@@ -1,14 +1,10 @@
-import GoldbachBoundaries.Phi2.Defs
-import GoldbachBoundaries.Paper2.Defs
-import GoldbachBoundaries.LogDerivZeta
+module
+
+public import GoldbachBoundaries.Phi2.Defs
+public import GoldbachBoundaries.Paper2.Defs
+public import GoldbachBoundaries.LogDerivZeta
 
 /-!
-# A4-13 skeleton: proof-internal definitions
-
-Plan: `A4-12-lean-boundaries/PHI2-PLAN.md`. Everything here is a definition; there are no lemmas.
-
-Notation of the proof (`feasibility-sol.md` §1, with the A4-12 names):
-
 * `ψ = negLogDerivZeta = -ζ'/ζ` (paper 1, `LogDerivZeta.lean`), `Λ = ArithmeticFunction.vonMangoldt`.
 * `FL(t) = ∑_n Λ(n) e^{-nt}` (Sol's `F(x)`), `hL(t) = FL(t) - 1/t`.
 * The Mellin pieces, as in paper 1's `TIdentity` with `Λ` for the prime weights: `m1L`, `e1L`, `E2L`, `RrL`.
@@ -29,7 +25,7 @@ evaluates one of these at a point states (or its hypotheses imply) summability o
 `pairAtom` genuine sums.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory
 
@@ -94,13 +90,13 @@ def pairAtom (τ : ℝ) : ℂ := ∑' p : pairIdx τ, zeroCoef p.1.1 * zeroCoef 
 def Kc (s : ℂ) : ℂ :=
   ∫ t in Ioc (0 : ℝ) 1, (((hL t ^ 2 : ℝ) : ℂ) - zeroSum t ^ 2) * (t : ℂ) ^ (s - 1)
 
-/-! ## The non-cancellation lemma (FF4-13.2) -/
+
 
 /-- `b_τ(u) = Γ(1/2 + i(u+τ)) Γ(1/2 - iu)`. -/
 def bKer (τ u : ℝ) : ℂ := Gamma (1 / 2 + ((u + τ : ℝ) : ℂ) * I) * Gamma (1 / 2 - (u : ℂ) * I)
 
-/-- The zeros `ρ = 1/2 + iu` with `u > 0` such that `ρ + iτ` is also a zero: the index set `A_τ` of FF4-13.2. Each
-gives the two ordered pairs `(ρ + iτ, ρ̄)`, `(ρ̄, ρ + iτ)` with sum `1 + iτ` (under RH). -/
+
+
 def Aidx (τ : ℝ) : Type :=
   {ρ : NontrivialZeros // 0 < (ρ : ℂ).im ∧ (ρ : ℂ) + τ * I ∈ NontrivialZeros}
 

@@ -1,9 +1,11 @@
-import GoldbachBoundaries.ResidueClass.RadialLimit
-import GoldbachBoundaries.Paper2.M5.Fill.noMeromorphicExtensionAt_of_line_blowup
+module
+
+public import GoldbachBoundaries.ResidueClass.MixedCauchy
+public import GoldbachBoundaries.Paper2.M5.Fill.noMeromorphicExtensionAt_of_line_blowup
 
 /-! # Natural boundaries from dense nonzero weighted atoms -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Set Topology
 

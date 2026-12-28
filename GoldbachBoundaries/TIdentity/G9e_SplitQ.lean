@@ -1,12 +1,12 @@
-import GoldbachBoundaries.TIdentity.G9b_MellinFw
+module
+
+public import GoldbachBoundaries.TIdentity.G9b_MellinFw
 
 /-!
-# G9e: `Γ(z)Q(z) = 1/(z-1) + m₁(z) + e₁(z)` on `Re z > 1` (A4-12, Milestone 3)
-
 Uses `mellin_Fw` (G9b).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 open scoped Interval

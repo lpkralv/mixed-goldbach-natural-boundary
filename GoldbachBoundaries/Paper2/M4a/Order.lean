@@ -1,9 +1,11 @@
-import GoldbachBoundaries.Paper2.M4a.H2log
-import GoldbachBoundaries.Paper2.M4a.Fill.isBigO_integral_param
-import GoldbachBoundaries.Paper2.M4a.Fill.isBigO_Jseg_kr_one_b
-import GoldbachBoundaries.Paper2.M4a.Fill.isBigO_Jseg_kr_b_one
-import GoldbachBoundaries.Paper2.M4a.Fill.isBigO_Jseg_k0_one_one
-import GoldbachBoundaries.Paper2.M4a.Fill.exists_ne_zero_of_isBigO_pow
+module
+
+public import GoldbachBoundaries.Paper2.M4a.H2log
+public import GoldbachBoundaries.Paper2.M4a.Fill.isBigO_integral_param
+public import GoldbachBoundaries.Paper2.M4a.Fill.isBigO_Jseg_kr_one_b
+public import GoldbachBoundaries.Paper2.M4a.Fill.isBigO_Jseg_kr_b_one
+public import GoldbachBoundaries.Paper2.M4a.Fill.isBigO_Jseg_k0_one_one
+public import GoldbachBoundaries.Paper2.M4a.Fill.exists_ne_zero_of_isBigO_pow
 
 /-!
 # M4a: the order of `X_α` for the kernels `k₀` and `k_r` (`cl:rem:order`, now `cl:prop:order`)
@@ -17,14 +19,14 @@ One general lemma (`isBigO_integral_param`) turns "holomorphic at `0`" into "`�
 the paper's route through the symmetry `J_{b1} = J_{1b}` is not needed. At `α = 2` for `k₀`:
 `J_{11}(2 + δ) = δ³∫_0^1 t(1 - t) K_{2+δ}(1 + tδ) dt = δ³/6 + O(δ⁴)`.
 
-Constants checked numerically (mpmath, 30 digits): `J_{1b}/δ^{r+1}` and
+The constants used below are `J_{1b}/δ^{r+1}` and
 `J_{b1}/δ^{r+1}` against `(b-1)^r/(b(r+1))` for `b = 1/2, 1/6, 1/2 + 14.1347…i`, `r = 0, …, 3`, `δ = 10⁻³` and
 `10⁻⁴(1 + i)`: relative error `O(|δ|)` in every case; `J_{11}/(δ³/6)` likewise.
 
 The targets `rem_order_kr_coeff_proof`, `rem_order_coeff_proof` are at the end of the file (`H3.lean` uses the second).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

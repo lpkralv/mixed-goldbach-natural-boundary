@@ -1,22 +1,14 @@
-import GoldbachBoundaries.Defs
-import GoldbachBoundaries.ResidueAPI
-import GoldbachBoundaries.LogDerivZeta
-import GoldbachBoundaries.SigmaMeromorphic
-import GoldbachBoundaries.SigmaFinite
-import PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Gamma.IntegralBounds
-import PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Gamma.GammaStirlingAux
+module
+
+public import GoldbachBoundaries.Defs
+public import GoldbachBoundaries.ResidueAPI
+public import GoldbachBoundaries.LogDerivZeta
+public import GoldbachBoundaries.SigmaMeromorphic
+public import GoldbachBoundaries.SigmaFinite
+public import PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Gamma.IntegralBounds
+public import PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Gamma.GammaStirlingAux
 
 /-!
-# `thm:T-identity` and `cor:T-poles`: definitions and shared lemmas (A4-12, plan items G6–G10)
-
-Source: the earlier Goldbach manuscript,
-`lem:identities`(b), `lem:growth`, `thm:T-identity` with its proof, `cor:T-poles` with its proof.
-Plan: `GAP-ANALYSIS.md` items G6–G10, `M3-PLAN.md` (one entry per lemma file).
-
-The proof of `thm:T-identity` and `cor:T-poles` lives in `GoldbachBoundaries/TIdentity/`, one file
-per intermediate lemma of the paper's proof (the M3 plan's 15 lemmas, `M3-PLAN.md`), all fully
-proved:
-
 * `Basic.lean` (this file): the definitions, G6, G8a, and helpers shared by several lemma files.
 * `G7a_ZetaBound`, `G7b_LogDerivBound`, `G7c_LogDerivZetaBound`, `G7d_QcontBound`: growth of `Q`
   under RH (`lem:growth`).
@@ -56,7 +48,7 @@ it). `Qcont` (`SigmaMeromorphic.lean`) is a plain `tsum`, junk at its poles; no 
 evaluates it at a pole except inside an integral over a line that avoids `Σ`.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 open scoped Interval

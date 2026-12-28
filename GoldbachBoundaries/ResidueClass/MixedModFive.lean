@@ -1,11 +1,14 @@
-import GoldbachBoundaries.ResidueClass.MixedPairs
-import GoldbachBoundaries.ResidueClass.MixedGaussian
-import GoldbachBoundaries.ResidueClass.MixedHighPair
-import GoldbachBoundaries.ResidueClass.WeightedCone
+module
+
+public import GoldbachBoundaries.ResidueClass.MixedPairs
+public import GoldbachBoundaries.ResidueClass.MixedGaussian
+public import GoldbachBoundaries.ResidueClass.MixedHighPair
+public import GoldbachBoundaries.ResidueClass.WeightedCone
+import all GoldbachBoundaries.ResidueClass.WeightedCone
 
 /-! # Modulo-five terms in the oriented Goldbach atom -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Set
 

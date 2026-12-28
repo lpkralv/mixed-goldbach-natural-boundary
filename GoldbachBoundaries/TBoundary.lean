@@ -1,9 +1,9 @@
-import GoldbachBoundaries.BoundaryLemma
-import GoldbachBoundaries.TIdentity.Assembly
+module
+
+public import GoldbachBoundaries.BoundaryLemma
+public import GoldbachBoundaries.TIdentity.Assembly
 
 /-!
-# `thm:T-boundary`, taking the density lemma as a hypothesis (A4-12, Milestone 4)
-
 Paper 1, `thm:T-boundary`: under RH, the line `σ = 1` is a natural boundary of `T`. The proof
 here takes the density statement (for every `y` and `ε > 0` there are infinitely many pairs
 `(p, ρ)`, `p` prime, `ρ` a non-trivial zero, with `|ρ/p - iy| < ε`) as the hypothesis `hdens`.
@@ -22,7 +22,7 @@ Route:
 RH enters only through `cor_T_poles_proof`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric
 

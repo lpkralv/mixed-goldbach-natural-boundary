@@ -1,11 +1,9 @@
-import GoldbachBoundaries.Paper2.M5.Skeleton
+module
+
+public import GoldbachBoundaries.Paper2.M5.Skeleton
 
 /-!
 # Paper 2, Milestone M6 (the principal sheet of `P`; Theorem D for `G`): definitions and small facts
-
-A4-12 Milestone P2-2, M6. Plan: `P2-PLAN.md`, section 10. M6 closes `cl:lem:P` (`lem_P_i` to `lem_P_vi`, the
-principal sheet of `P`) and `cl:ex:G` (`ex_G`, Theorem D for the Goldbach series). It imports the M5 skeleton (and
-through it M1-M4b and paper 1, including paper 1's `ThmA` library). Nothing imports `Paper2/Statements.lean`.
 
 Everything in this file has a real proof.
 
@@ -23,7 +21,7 @@ Everything in this file has a real proof.
   `ThmA.UniformFamily` (`uniformFamily_PBranchFam`), which is what `cl:lem:P`(iii) needs.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

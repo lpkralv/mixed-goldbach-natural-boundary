@@ -1,13 +1,10 @@
-import GoldbachBoundaries.Paper2.M4a.Skeleton
-import GoldbachBoundaries.Paper2.M3.Skeleton
+module
+
+public import GoldbachBoundaries.Paper2.M4a.Skeleton
+public import GoldbachBoundaries.Paper2.M3.Skeleton
 
 /-!
 # Paper 2, Milestone M4b (Theorem E and the hypothesis checks of Section 4): definitions and small facts
-
-A4-12 Milestone P2-2, M4b. Plan: `P2-PLAN.md`, section 8. M4b closes `cl:thm:mero` (Theorem E) (i)-(iii), the
-hypothesis checks of the examples (`ex_T_hyp`, `ex_G_hyp`, `ex_squares_hyp`, `ex_S_hyp`), `cl:prop:T0`, and the
-double-prime-series form of `D_H` (`filter_series`, `filter_series_real`). It imports the M4a and M3 skeletons (and
-through them M1, M2 and paper 1). Nothing imports `Paper2/Statements.lean`.
 
 Everything in this file has a real proof.
 
@@ -27,7 +24,7 @@ Everything in this file has a real proof.
   `R_L`, `(cl:eq:Iplus)` on `3/2 < Re L ≤ 2` and `(cl:eq:strip)` on `1 < Re L ≤ 3/2`.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

@@ -1,9 +1,11 @@
-import GoldbachBoundaries.ResidueClass.MixedHeat
-import GoldbachBoundaries.ResidueClass.MixedContinuation
+module
+
+public import GoldbachBoundaries.ResidueClass.MixedHeat
+public import GoldbachBoundaries.ResidueClass.MixedContinuation
 
 /-! # Analytic remainder for the mixed Goldbach continuation -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Set
 

@@ -1,8 +1,8 @@
-import GoldbachBoundaries.Defs
+module
+
+public import GoldbachBoundaries.Defs
 
 /-!
-# `lem:Sigma` (iv): the pole set `Σ` under RH (A4-12 Milestone 2, part G5)
-
 Under RH:
 
 * `Σ ∩ {Re z > 1/2} = {1}`: `Re(1/k) = 1/k ≤ 1/2` for `k ≥ 2` and `Re(ρ/n) = 1/(2n) ≤ 1/2`;
@@ -17,7 +17,7 @@ Under RH:
 under another name.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric
 

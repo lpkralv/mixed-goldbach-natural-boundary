@@ -1,18 +1,15 @@
-import GoldbachBoundaries.Paper2.M1.Skeleton
+module
+
+public import GoldbachBoundaries.Paper2.M1.Skeleton
 
 /-!
 # Paper 2, Milestone M4a (the kernel class, Section 4): definitions and small facts
-
-A4-12 Milestone P2-2, M4a. Plan: `P2-PLAN.md`, section 7. The class data of Section 4 are an affine map `A : Aff`
-(`L(s) = ℓ s + ℓ₀`) and a kernel `k` (`k z s` is the paper's `k(z, s)`). M4a needs only M1 (the facts about `Σ_Q`
-and `R_a` without RH) and paper 1 (`lem_Sigma_iv`, `lem_density`, the catalogue lemmas, `ThmA`'s parametric
-integral lemma), so it imports `Paper2.M1.Skeleton` and nothing of M2 or M3. Nothing imports `Paper2/Statements.lean`.
 
 Everything in this file has a real proof. The one new definition is `lineCoeff`, the Taylor coefficients of a
 function of two variables in the first variable along a complex line `z = c₀ + c₁ s` (used for (K4), `Restrict.lean`).
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

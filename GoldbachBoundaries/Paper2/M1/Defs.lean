@@ -1,12 +1,12 @@
-import GoldbachBoundaries.Paper2.Defs
-import GoldbachBoundaries.Statements
+module
+
+public import GoldbachBoundaries.Paper2.Defs
+public import GoldbachBoundaries.Statements
 
 /-!
 # Paper 2, Milestone M1 (Theorem A of paper 2): definitions
 
-A4-12 Milestone P2-2, first proof milestone. Plan: `../../../../P2-PLAN.md` (the file `P2-PLAN.md` beside `lean/`).
-
-M1 closes the unconditional core of paper 2 (`prelim-T.tex` Sections 2.2-2.3 and `sec-T.tex` Sections 3.1-3.4):
+M1 closes the unconditional core of paper 2 (Sections 2.2-2.3 and 3.1-3.4):
 `nr:lem:Q` (i), (ii), `nr:lem:B` (i)-(iv), `nr:lem:MB`, `nr:lem:growthQ`, `nr:thm:cont`, `nr:thm:residue`,
 `nr:cor:1+u` (first and second sentences). With them `intro_thm_A` and `cor_one_add_values` of
 `Paper2/Statements.lean` are proved.
@@ -29,7 +29,7 @@ We use paper 1's concrete continuation `Qcont z = ∑ μ(n) (-ζ'/ζ)(nz)` (`Sig
 throughout; a statement about an arbitrary `Qc` with `IsQCont Qc` is reduced to `Qcont` by `isQCont_eventuallyEq`.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

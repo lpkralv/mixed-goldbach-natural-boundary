@@ -1,8 +1,10 @@
-import GoldbachBoundaries.ResidueClass.CauchySquare
+module
+
+public import GoldbachBoundaries.ResidueClass.CauchySquare
 
 /-! # Radial limits of the binary Cauchy series -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Set Topology
 
@@ -27,18 +29,15 @@ theorem pairPoint_eq_iff (p : OrdinatePair q) (τ : ℝ) :
     change (p.1 : ℝ) + (p.2 : ℝ) = τ at hp
     apply Complex.ext <;> simp [hp]
 
-/-- The combined coefficient at an exact ordinate sum. -/
-def weightedAtom (coefficient : OrdinatePair q → ℂ) (τ : ℝ) : ℂ :=
-  ∑' p : pairFibre q τ, coefficient p.1
-
-theorem tendsto_radial_weightedCauchy (coefficient : OrdinatePair q → ℂ)
-    (hsum : Summable fun p ↦ ‖coefficient p‖) (τ : ℝ) :
-    Tendsto (fun η : ℝ ↦ (η : ℂ) * weightedCauchy coefficient (1 + τ * I + η))
-      (𝓝[>] 0) (𝓝 (weightedAtom coefficient τ)) := by
+/-- The radial limit exists at every point and equals the sum over its exact
+ordered representations. The absolute Gamma-weight sum dominates the limit. -/
+theorem tendsto_radial_cauchySquare_unconditional (τ : ℝ) :
+    Tendsto (fun η : ℝ ↦ (η : ℂ) * cauchySquare q (1 + τ * I + η))
+      (𝓝[>] 0) (𝓝 (pairResidue q τ)) := by
   classical
   let z : ℂ := 1 + (τ : ℂ) * I
-  let F (η : ℝ) (p : OrdinatePair q) := (η : ℂ) * (coefficient p / (z + η - pairPoint q p))
-  let L (p : OrdinatePair q) := if p ∈ pairFibre q τ then coefficient p else 0
+  let F (η : ℝ) (p : OrdinatePair q) := (η : ℂ) * (pairWeight q p / (z + η - pairPoint q p))
+  let L (p : OrdinatePair q) := if p ∈ pairFibre q τ then pairWeight q p else 0
   have hη : Tendsto (fun η : ℝ ↦ (η : ℂ)) (𝓝[>] 0) (𝓝 0) := by
     simpa using (Complex.continuous_ofReal.tendsto 0).mono_left
       (nhdsWithin_le_nhds (s := Ioi (0 : ℝ)))
@@ -46,7 +45,7 @@ theorem tendsto_radial_weightedCauchy (coefficient : OrdinatePair q → ℂ)
       Tendsto (fun η : ℝ ↦ F η p) (𝓝[>] 0) (𝓝 (L p)) := by
     by_cases hp : p ∈ pairFibre q τ
     · have he : pairPoint q p = z := (pairPoint_eq_iff p τ).mpr hp
-      have hev : (fun η : ℝ ↦ F η p) =ᶠ[𝓝[>] 0] fun _ ↦ coefficient p := by
+      have hev : (fun η : ℝ ↦ F η p) =ᶠ[𝓝[>] 0] fun _ ↦ pairWeight q p := by
         filter_upwards [self_mem_nhdsWithin] with η hpos
         dsimp [F]
         rw [he, add_sub_cancel_left]
@@ -58,8 +57,8 @@ theorem tendsto_radial_weightedCauchy (coefficient : OrdinatePair q → ℂ)
           (𝓝 (z - pairPoint q p)) := by
         simpa using ((tendsto_const_nhds (x := z)).add hη).sub_const (pairPoint q p)
       simpa only [F, L, ite_eq_right hp, zero_mul, Pi.div_apply] using
-        hη.mul ((tendsto_const_nhds (x := coefficient p)).div hd hn)
-  have hbound : ∀ᶠ η : ℝ in 𝓝[>] 0, ∀ p, ‖F η p‖ ≤ ‖coefficient p‖ := by
+        hη.mul ((tendsto_const_nhds (x := pairWeight q p)).div hd hn)
+  have hbound : ∀ᶠ η : ℝ in 𝓝[>] 0, ∀ p, ‖F η p‖ ≤ ‖pairWeight q p‖ := by
     filter_upwards [self_mem_nhdsWithin] with η hη' p
     have hη₀ : 0 < η := hη'
     have hnorm : η ≤ ‖z + (η : ℂ) - pairPoint q p‖ := by
@@ -69,18 +68,16 @@ theorem tendsto_radial_weightedCauchy (coefficient : OrdinatePair q → ℂ)
     dsimp [F]
     rw [norm_mul, norm_div, norm_real, Real.norm_of_nonneg hη₀.le,
       mul_div_assoc', div_le_iff₀ hp]
-    simpa only [mul_comm] using mul_le_mul_of_nonneg_right hnorm (norm_nonneg (coefficient p))
-  have h := tendsto_tsum_of_dominated_convergence hsum hlim hbound
-  have hL : (∑' p, L p) = weightedAtom coefficient τ :=
-    (tsum_subtype (pairFibre q τ) (coefficient)).symm
+    simpa only [mul_comm] using mul_le_mul_of_nonneg_right hnorm (norm_nonneg (pairWeight q p))
+  have h := tendsto_tsum_of_dominated_convergence (summable_norm_pairWeight_unconditional q) hlim hbound
+  have hL : (∑' p, L p) = pairResidue q τ :=
+    (tsum_subtype (pairFibre q τ) (pairWeight q)).symm
   rw [hL] at h
-  simpa only [F, weightedCauchy, z, tsum_mul_left] using h
+  simpa only [F, cauchySquare, z, tsum_mul_left] using h
 
-/-- The radial limit exists at every point and equals the sum over its exact
-ordered representations. The absolute Gamma-weight sum dominates the limit. -/
 theorem tendsto_radial_cauchySquare (hGRH : GRH q) (τ : ℝ) :
     Tendsto (fun η : ℝ ↦ (η : ℂ) * cauchySquare q (1 + τ * I + η))
       (𝓝[>] 0) (𝓝 (pairResidue q τ)) :=
-  tendsto_radial_weightedCauchy (pairWeight q) (summable_norm_pairWeight hGRH) τ
+  tendsto_radial_cauchySquare_unconditional (q := q) τ
 
 end GoldbachBoundaries.ResidueClass

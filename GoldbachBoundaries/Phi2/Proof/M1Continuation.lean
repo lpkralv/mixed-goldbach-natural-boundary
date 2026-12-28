@@ -1,30 +1,26 @@
-import GoldbachBoundaries.Phi2.Proof.Defs
-import GoldbachBoundaries.TIdentity.Assembly
-import GoldbachBoundaries.Phi2.Fill.FL_basic
-import GoldbachBoundaries.Phi2.Fill.mellin_FL
-import GoldbachBoundaries.Phi2.Fill.mellin_FL_sq
-import GoldbachBoundaries.Phi2.Fill.Gamma_mul_negLogDerivZeta_split
-import GoldbachBoundaries.Phi2.Fill.Gamma_mul_Phi2_split
-import GoldbachBoundaries.Phi2.Fill.differentiable_e1L_E2L
-import GoldbachBoundaries.Phi2.Fill.«FL_eq_verticalIntegral'»
-import GoldbachBoundaries.Phi2.Fill.«verticalIntegral'_kernelL_shift»
-import GoldbachBoundaries.Phi2.Fill.norm_hL_le
-import GoldbachBoundaries.Phi2.Fill.phi2_identity
+module
+
+public import GoldbachBoundaries.Phi2.Proof.Defs
+public import GoldbachBoundaries.TIdentity.Assembly
+public import GoldbachBoundaries.Phi2.Fill.FL_basic
+public import GoldbachBoundaries.Phi2.Fill.mellin_FL
+public import GoldbachBoundaries.Phi2.Fill.mellin_FL_sq
+public import GoldbachBoundaries.Phi2.Fill.Gamma_mul_negLogDerivZeta_split
+public import GoldbachBoundaries.Phi2.Fill.Gamma_mul_Phi2_split
+public import GoldbachBoundaries.Phi2.Fill.differentiable_e1L_E2L
+public import GoldbachBoundaries.Phi2.Fill.«FL_eq_verticalIntegral'»
+public import GoldbachBoundaries.Phi2.Fill.«verticalIntegral'_kernelL_shift»
+public import GoldbachBoundaries.Phi2.Fill.norm_hL_le
+public import GoldbachBoundaries.Phi2.Fill.phi2_identity
 
 /-!
-# A4-13, M1: the continuation of `Φ₂` to `ℍ` (port of paper 1's `TIdentity`)
-
-Plan: `PHI2-PLAN.md` §3, M1. Under RH,
-`Φ₂(s) = 2ψ(s-1)/(s-1) - 1/(Γ(s)(s-2)) + H(s)` on `σ > 2`, with `H = Hphi2` holomorphic on `ℍ`; hence
-`Phi2c = phi2Main + Hphi2` is meromorphic on `ℍ`, with simple poles exactly at `2` and `1 + ρ`.
-
 This is paper 1's `thm:T-identity` and `cor:T-poles` (`TIdentity/`, 2,271 lines, sorry-free) with the prime weight
 `log p · [n prime]` replaced by `Λ(n)` and `Q` by `ψ = -ζ'/ζ`. Every lemma is a port; the `Uses` line names the
 `TIdentity` lemma it copies. RH enters only through `norm_hL_le` (shift of the inverse Mellin line to `Re w = b < 1`,
 using paper 1's `TIdentity.norm_negLogDerivZeta_le_log`, which is already about `ψ`).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

@@ -1,9 +1,11 @@
-import GoldbachBoundaries.ResidueClass.MixedModFiveBoundary
-import GoldbachBoundaries.ResidueClass.MixedHighClassWeights
+module
+
+public import GoldbachBoundaries.ResidueClass.MixedModFiveBoundary
+public import GoldbachBoundaries.ResidueClass.MixedHighClassWeights
 
 /-! # The two-pair Goldbach natural-boundary theorem at arbitrary fixed modulus -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Set
 

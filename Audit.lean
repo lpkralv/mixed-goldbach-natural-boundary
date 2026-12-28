@@ -1,4 +1,8 @@
-import GoldbachBoundaries.ResidueClass.MixedBoundary
+module
+
+public import Solution
+
+public import GoldbachBoundaries.ResidueClass.MixedBoundary
 
 #print axioms GoldbachBoundaries.ResidueClass.mixedGoldbach_natural_boundary
 #print axioms GoldbachBoundaries.ResidueClass.one_two_mod_five_Goldbach_boundary
@@ -11,3 +15,6 @@ import GoldbachBoundaries.ResidueClass.MixedBoundary
 
 #check GoldbachBoundaries.ResidueClass.mixedGoldbach_natural_boundary
 #check GoldbachBoundaries.ResidueClass.one_two_mod_five_Goldbach_boundary
+
+#print axioms MixedGoldbach.mixedGoldbach_natural_boundary
+#print axioms MixedGoldbach.one_two_mod_five_Goldbach_boundary

@@ -1,10 +1,12 @@
-import GoldbachBoundaries.ResidueClass.EulerFactors
-import GoldbachBoundaries.LogDerivZeta
-import Mathlib.Analysis.Meromorphic.LogDeriv
+module
+
+public import GoldbachBoundaries.ResidueClass.EulerFactors
+public import GoldbachBoundaries.LogDerivZeta
+public import Mathlib.Analysis.Meromorphic.LogDeriv
 
 /-! # Strip zeros, their multiplicities, and the poles of the character average -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Set
 open scoped Topology
@@ -108,7 +110,7 @@ theorem meromorphic_D : Meromorphic (D q) := by
   exact (MeromorphicAt.const _ s).fun_mul
     (MeromorphicAt.fun_sum fun χ _ ↦ ((meromorphic_lFunction χ).logDeriv s).fun_neg)
 
-theorem hasResidue_negLogDeriv_lFunction {s : ℂ} (hs : 0 < s.re) (hs₁ : s ≠ 1) :
+private theorem hasResidue_negLogDeriv_lFunction {s : ℂ} (hs : 0 < s.re) (hs₁ : s ≠ 1) :
     HasResidue (fun z ↦ -logDeriv χ.LFunction z) s (-(primitiveMult χ s : ℂ)) := by
   have ha := analyticOnNhd_lFunction χ s hs₁
   have hord : analyticOrderAt χ.LFunction s ≠ ⊤ := by
@@ -123,9 +125,9 @@ theorem hasResidue_negLogDeriv_lFunction {s : ℂ} (hs : 0 < s.re) (hs₁ : s �
   rw [analyticOrderNatAt_lFunction_eq_primitiveMult χ hs hs₁] at heq
   exact (hasResidue_logDeriv_of_analyticOrderAt ha heq.symm).neg
 
-theorem hasResidue_negLogDeriv_lFunction_one :
+open scoped Classical in
+private theorem hasResidue_negLogDeriv_lFunction_one :
     HasResidue (fun z ↦ -logDeriv χ.LFunction z) 1 (if χ = 1 then 1 else 0) := by
-  classical
   by_cases hχ : χ = 1
   · subst χ
     simp only [ite_true]
@@ -170,7 +172,7 @@ private theorem hasResidue_D_of_character_residues {s : ℂ} {c : DirichletChara
 /-- The principal term contributes residue `1 / φ(q)` at one. -/
 theorem hasResidue_D_one : HasResidue (D q) 1 (q.totient : ℂ)⁻¹ := by
   classical
-  simpa using hasResidue_D_of_character_residues (fun χ ↦
+  simpa using hasResidue_D_of_character_residues (q := q) (s := 1) (fun χ ↦
     hasResidue_negLogDeriv_lFunction_one χ)
 
 /-- At positive real part away from one, the residue of the character average

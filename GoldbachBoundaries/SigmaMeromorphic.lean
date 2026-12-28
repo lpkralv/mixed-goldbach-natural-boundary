@@ -1,12 +1,12 @@
-import GoldbachBoundaries.Defs
-import GoldbachBoundaries.Series
-import GoldbachBoundaries.LogDerivZeta
-import GoldbachBoundaries.ResidueAPI
-import GoldbachBoundaries.ZetaRealNonvanishing
+module
+
+public import GoldbachBoundaries.Defs
+public import GoldbachBoundaries.Series
+public import GoldbachBoundaries.LogDerivZeta
+public import GoldbachBoundaries.ResidueAPI
+public import GoldbachBoundaries.ZetaRealNonvanishing
 
 /-!
-# `lem:Sigma` (i), (ii): the meromorphic continuation of `Q` to `Re z > 0` (A4-12 Milestone 2, G5)
-
 Paper 1, `lem:Sigma` (i), (ii). We continue `Q` by the Möbius series
 `Qcont z = ∑_{n ≥ 1} μ(n) A(n z)`, `A = -ζ'/ζ` (`negLogDerivZeta`), which equals `Q` on `Re z > 1`
 (`hasSum_Q_moebius_zeta`).
@@ -34,7 +34,7 @@ punctured neighbourhood (`HasResidue`, `meromorphicOrderAt`), so the junk value 
 irrelevant.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric ArithmeticFunction LSeries
 open scoped LSeries.notation

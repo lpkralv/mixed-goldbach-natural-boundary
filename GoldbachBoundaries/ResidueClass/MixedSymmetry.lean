@@ -1,10 +1,13 @@
-import GoldbachBoundaries.ResidueClass.MixedHeatInputs
-import GoldbachBoundaries.ResidueClass.RealPoint
-import Batteries.Tactic.OpenPrivate
+module
+
+public import GoldbachBoundaries.ResidueClass.MixedHeatInputs
+public import GoldbachBoundaries.ResidueClass.RealPoint
+public import Batteries.Tactic.OpenPrivate
+import all GoldbachBoundaries.ResidueClass.RealPoint
 
 /-! # Reflection of the aggregated mixed character coefficients -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex ComplexConjugate Filter Set Topology
 

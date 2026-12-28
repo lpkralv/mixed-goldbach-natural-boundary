@@ -1,9 +1,11 @@
-import GoldbachBoundaries.ResidueClass.RadialLimit
-import Mathlib.NumberTheory.DirichletCharacter.Bounds
+module
+
+public import GoldbachBoundaries.ResidueClass.MixedCauchy
+public import Mathlib.NumberTheory.DirichletCharacter.Bounds
 
 /-! # Character weights for an arbitrary reduced class -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Set MeasureTheory
 

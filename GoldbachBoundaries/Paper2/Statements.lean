@@ -1,27 +1,16 @@
-import GoldbachBoundaries.Paper2.Defs
-import GoldbachBoundaries.Statements
-import GoldbachBoundaries.Paper2.M1.Skeleton
-import GoldbachBoundaries.Paper2.M2.Skeleton
-import GoldbachBoundaries.Paper2.M3.Skeleton
-import GoldbachBoundaries.Paper2.M4a.Skeleton
-import GoldbachBoundaries.Paper2.M4b.Skeleton
-import GoldbachBoundaries.Paper2.M5.Skeleton
-import GoldbachBoundaries.Paper2.M6.Skeleton
+module
+
+public import GoldbachBoundaries.Paper2.Defs
+public import GoldbachBoundaries.Statements
+public import GoldbachBoundaries.Paper2.M1.Skeleton
+public import GoldbachBoundaries.Paper2.M2.Skeleton
+public import GoldbachBoundaries.Paper2.M3.Skeleton
+public import GoldbachBoundaries.Paper2.M4a.Skeleton
+public import GoldbachBoundaries.Paper2.M4b.Skeleton
+public import GoldbachBoundaries.Paper2.M5.Skeleton
+public import GoldbachBoundaries.Paper2.M6.Skeleton
 
 /-!
-# Statements of paper 2 (A4-12 Milestone P2-1)
-
-"T without RH, and natural boundaries of a class of double prime series".
-
-Each result a reader would cite is stated as a Lean `theorem` under the paper's statement quoted verbatim (LaTeX
-source, with its label; `[...]` marks every cut), with five unrelated statements still using `sorry`. Proof-internal lemmas are not stated
-(`STATEMENTS-REVIEW-P2.md` lists them). `RiemannHypothesis` (Mathlib's `def`) is a premise exactly where the paper
-assumes RH: in the statements that say so, and in every statement of Section 4, where the paper assumes it
-throughout (except the first part of `cl:lem:J`, which the paper states under (K1) alone). The classical inputs
-(Z1)–(Z7), Littlewood's gap theorem and the hypotheses `(H_∞)`, (F), (K1)–(K4), (R), (H2-log), (H3) are `Prop`
-definitions in `Paper2/Defs.lean`, each an explicit premise exactly where the paper's proof uses it. There are no
-`axiom`s.
-
 Reading guide:
 
 * Section 1: sanity lemmas with real proofs (the definitions mean what they should; hypotheses can be met).
@@ -30,19 +19,23 @@ Reading guide:
   `nr:lem:rigidity`, `nr:thm:single`, `nr:cor:LW`, `nr:lem:far`, `nr:thm:boundary` (Theorem B), `nr:lem:A`,
   `nr:thm:real`, `nr:lem:hsq`, `nr:lem:Landau`, `nr:thm:test`, `nr:cor:test`, `nr:rem:classical`(ii), (iii),
   `nr:prop:dichotomy`(i), (ii), `nr:prop:Lambda`.
-* Section 4: the class: the two sufficient conditions for (H2-log), `cl:prop:catalogue`, `cl:lem:J`, `cl:thm:class`
-  (Theorem D), `cl:thm:mero` (Theorem E), `cl:lem:P`, `cl:cor:domain`, the examples (with Theorem E for `T`, from the
-  introduction), `cl:prop:T0`, `cl:rem:order` (`G₀` and the `r`-th power kernels `k_r`), `cl:lem:Qleft`,
+* Section 4: the class: the two sufficient conditions for (H2-log), `cl:prop:catalogue`, `cl:lem:J`, the (H3)
+  conditions of `cl:thm:class`, `cl:thm:mero` (Theorem E), `cl:lem:P`, the examples (the hypotheses only for
+  `cl:ex:squares` and `cl:ex:S`; with Theorem E for `T`, from the introduction), `cl:prop:T0`, `cl:rem:order`
+  (coefficients, (H3) for `k₀`, (K2) for the `r`-th power kernels `k_r`), `cl:lem:Qleft`,
   `cl:thm:filter` (Theorem F) with `D_H` as a double prime series, `cl:lem:kernelt`, `cl:thm:Tk` (Theorem G).
-* Section 5: the introduction's Theorems A, C, D, F assembled from their parts by real (one-line) proofs.
+* Section 5: the introduction's Theorems A, C, F assembled from their parts by real (one-line) proofs.
   Theorems B, E and G are the same statements as `nr:thm:boundary`, `cl:thm:mero` and `cl:thm:Tk`.
 
-Statements proved from sorried parts (their own proofs are real): `intro_thm_A`, `intro_thm_C`, `intro_thm_D`,
-`intro_thm_F`, `rem_dichotomy_i`, `intro_T_strip`, `rem_order_G0`, `cor_one_add_values`, `rem_order_kr_coeff_ne`,
-`rem_order_kr_model`.
+Not stated here: `cl:thm:class` (i), (ii) (Theorem D), `cl:cor:domain`, the conclusions of `cl:ex:squares` and
+`cl:ex:S`, the `G₀` and `k_r` local models of `cl:rem:order`, and the introduction's Theorem D. They are unproved
+in Lean and were removed rather than kept as placeholders.
+
+Statements assembled from other statements in this file (their own proofs are real): `intro_thm_A`, `intro_thm_C`,
+`intro_thm_F`, `rem_dichotomy_i`, `intro_T_strip`, `cor_one_add_values`, `rem_order_kr_coeff_ne`.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 
@@ -1236,64 +1229,6 @@ theorem lem_J_ii (hRH : RiemannHypothesis) (A : Aff) (k : ℂ → ℂ → ℂ) (
       HasDerivAt (Xcoef A k α) (A.ell * k 1 α) α ∧ (A.ell : ℂ) * k 1 α = A.ell * bracket A k α / 2) := by
   exact M4a.lem_J_ii_proof hRH A k hK1 hα
 
-/-- **`cl:thm:class` (i)** = **Theorem D**, local form (paper, verbatim):
-
-Assume RH, \textup{(K1)}, \textup{(K2)}, \textup{(K3)}, \textup{(R)} for $D$, \textup{(H2-log)}, and
-[...]
-Then:
-\begin{enumerate}
-\item[(i)] $D$ continues analytically along every path in $D_L\setminus\cat_L$ that starts in
-$R_L\cap D_L$, and every admissible germ at a point of a slit disc about $\alpha\in\cat_L\cap D_L$ is the germ
-of a function of the form
-\[
-  X_\alpha(s)\log(s-\alpha)+H(s)\qquad\text{on the slit disc,}
-\]
-with $H$ holomorphic on the whole disc (the disc depends on $\alpha$, not on the germ) and the same
-$X_\alpha$ for every germ; one counterclockwise loop round $\alpha$ adds $2\pi iX_\alpha$.
-[...]
-\end{enumerate}
-[...] part \textup{(i)} holds under RH, \textup{(K1)},
-\textup{(K2)}, \textup{(K3)}, \textup{(R)} and \textup{(H2-log)}.
-
-Lean: `D` on `R_L` is the series `Dser W` ((R) with `F = P`). Admissible germs: `IsAdmissibleGermOn (Dser W)
-(ℍ_L ∖ 𝒞_L) R_L`. The slit disc is `slitDiscL α r` (leftward radius removed), on which the principal `log(s - α)`
-is holomorphic; another branch of `log` changes `H` by a constant multiple of `X_α`, which is holomorphic on the
-disc. The clause "one counterclockwise loop round `α` adds `2πiX_α`" is not restated: it follows from the local form,
-since the principal `log` gains `2πi` (review notes, choice 12). Hypotheses (Z1), (Z2), (Z3) (through
-`nr:lem:Q`, `nr:lem:growthQ`, `cl:lem:P`(vi)). -/
-theorem thm_class_i (hRH : RiemannHypothesis) (hZ1 : Z1) (hZ2 : Z2) (hZ3 : Z3) (A : Aff)
-    (k : ℂ → ℂ → ℂ) (W : ℂ → ℕ → ℕ → ℂ) (hK1 : K1 A k) (hK2 : K2 A k) (hK3 : K3 A k)
-    (hR : HypR A k W P) (hH2 : H2log A k) :
-    (∀ γ : C(unitInterval, ℂ), (∀ t, γ t ∈ A.DL \ catalogueL A) → γ 0 ∈ A.RL ∩ A.DL →
-      ContinuesAlong (Dser W) γ) ∧
-    ∀ α ∈ catalogueL A ∩ A.DL, ∃ r : ℝ, 0 < r ∧
-      ∀ s₁ ∈ slitDiscL α r, ∀ g : ℂ → ℂ,
-        IsAdmissibleGermOn (Dser W) (A.HL \ catalogueL A) A.RL g s₁ →
-        ∃ H : ℂ → ℂ, DifferentiableOn ℂ H (ball α r) ∧
-          g =ᶠ[𝓝 s₁] fun s => Xcoef A k α s * Complex.log (s - α) + H s := by
-  sorry
-
-/-- **`cl:thm:class` (ii)** = **Theorem D**, boundary (paper, verbatim):
-
-Assume RH, \textup{(K1)}, \textup{(K2)}, \textup{(K3)}, \textup{(R)} for $D$, \textup{(H2-log)}, and
-\begin{itemize}
-\item[(H3)] for every $s_0$ with $\Re L(s_0)=1$ and every $r>0$ there is a scaled-zero pinch $\alpha$
-with $|\alpha-s_0|<r$ and $X_\alpha\not\equiv0$.
-\end{itemize}
-Then: [...]
-\item[(ii)] No admissible germ extends meromorphically to any disc centred on a point of the line
-$\Re L(s)=1$.
-
-Lean: as `cl:thm:boundary`, the disc contains the base point `s₁` of the germ; "extends meromorphically" is
-`GermExtendsMeromorphically` (paper 1). Hypotheses as for (i), plus (H3). -/
-theorem thm_class_ii (hRH : RiemannHypothesis) (hZ1 : Z1) (hZ2 : Z2) (hZ3 : Z3) (A : Aff)
-    (k : ℂ → ℂ → ℂ) (W : ℂ → ℕ → ℕ → ℂ) (hK1 : K1 A k) (hK2 : K2 A k) (hK3 : K3 A k)
-    (hR : HypR A k W P) (hH2 : H2log A k) (hH3 : H3 A k) :
-    ∀ (g : ℂ → ℂ) (s₁ : ℂ), IsAdmissibleGermOn (Dser W) (A.HL \ catalogueL A) A.RL g s₁ →
-      ∀ s₀ ∈ A.lineL, ∀ r : ℝ, 0 < r → s₁ ∈ ball s₀ r →
-        ¬ GermExtendsMeromorphically g s₁ (ball s₀ r) := by
-  sorry
-
 /-- **`cl:thm:class`**, the sufficient condition for (H3) (paper, verbatim):
 
 [...] Hypothesis \textup{(H3)} holds if $\mathfrak b$ extends meromorphically to a neighbourhood of every
@@ -1318,22 +1253,6 @@ Lean: "`𝔟 ≢ 0`" is "not identically zero on `D_L`" (where (K1) makes `𝔟`
 theorem thm_class_H3_of_K4 (hRH : RiemannHypothesis) (hZ1 : Z1) (A : Aff) (k : ℂ → ℂ → ℂ)
     (hK1 : K1 A k) (hK4 : K4 k) (hb : ∃ s ∈ A.DL, bracket A k s ≠ 0) : H3 A k := by
   exact M4a.thm_class_H3_of_K4_proof hRH hZ1 A k hK1 hK4 hb
-
-/-- **`cl:cor:domain`** (a Remark in the paper; verbatim):
-
-Under \textup{(H3)}, if $W\subset\C$ is open and connected and meets the line $\sigma=0$, no function $f$
-meromorphic on $W$ has an admissible germ $g$ at a point $s_1\in W$ as its germ there. [...]
-
-Lean: the remark is written in the normalisation `L(s) = 2s + 1` of Section 4.5, where the line is `σ = 0`; it is
-stated here for general `L`, with the line `Re L(s) = 1` (review notes, choice 13). Hypotheses as for
-`cl:thm:class`(ii). -/
-theorem rem_class_domain (hRH : RiemannHypothesis) (hZ1 : Z1) (hZ2 : Z2) (hZ3 : Z3) (A : Aff)
-    (k : ℂ → ℂ → ℂ) (W : ℂ → ℕ → ℕ → ℂ) (hK1 : K1 A k) (hK2 : K2 A k) (hK3 : K3 A k)
-    (hR : HypR A k W P) (hH2 : H2log A k) (hH3 : H3 A k) {U : Set ℂ} (hUo : IsOpen U)
-    (hUc : IsConnected U) (hUL : (U ∩ A.lineL).Nonempty) {g : ℂ → ℂ} {s₁ : ℂ} (hs₁ : s₁ ∈ U)
-    (hg : IsAdmissibleGermOn (Dser W) (A.HL \ catalogueL A) A.RL g s₁) :
-    ¬ GermExtendsMeromorphically g s₁ U := by
-  sorry
 
 /-- **`cl:thm:mero` (i)** = **Theorem E (i)** (paper, verbatim):
 
@@ -1547,7 +1466,7 @@ whose zeros are those of $1/\Gamma(s)$, at $s=0,-1,-2,\dots$; so $\mathfrak b$ h
 Lean: the bracket formula and "no zero" are asserted on `ℍ_L = {σ > 1/2}`, where `𝔟` is holomorphic. The paper's
 "no zero in `σ > 0`" is about the meromorphic function `𝔟`, which has a pole at `s = 1/2` (from `Γ(s - 1/2)`);
 Lean's value there is the junk `Γ(0) = 0`, so a pointwise "`≠ 0`" on `σ > 0` would be false. (H3) uses `𝔟` only on
-`ℍ_L`. The bracket clause is proved outright (`bracket_kerSq`). The revised paper (46382fe, 2026-10-20) now says
+`ℍ_L`. The bracket clause is proved outright (`bracket_kerSq`). The paper says
 that `𝔟` is meromorphic with a pole at `s = 1/2` and zero-free on `ℍ_L`. Hypotheses RH, (Z1), (Z6). -/
 theorem ex_squares_hyp (hRH : RiemannHypothesis) (hZ1 : Z1) (hZ6 : Z6) :
     K1 Aff.twoL kerSq ∧ H2a Aff.twoL kerSq ∧ K2 Aff.twoL kerSq ∧ K3 Aff.twoL kerSq ∧ K4 kerSq ∧
@@ -1557,31 +1476,6 @@ theorem ex_squares_hyp (hRH : RiemannHypothesis) (hZ1 : Z1) (hZ6 : Z6) :
           bracket Aff.twoL kerSq s ≠ 0) ∧
       H3 Aff.twoL kerSq := by
   exact M4b.ex_squares_hyp_proof hRH hZ1 hZ6
-
-/-- **`cl:ex:squares`**, the conclusions (paper, verbatim):
-
-[...] The pinches are $s=(1+b)/2$, $b\in\Sigma$, the scaled-zero pinches $(1+\rho/n)/2$, and the boundary line is
-$\sigma=\frac12$. Theorem~\ref{cl:thm:class}: under RH every branch has a singularity $X_\alpha\log(s-\alpha)$ at every
-pinch, with $X'_\alpha(\alpha)=2c_1c_b\mathfrak b(\alpha)\ne0$ for $b\ne1$ and $X'_1(1)=2k(1,1)=\pi$ at the pinch $s=1$, and
-$\sigma=\frac12$ is a natural boundary of $\sum_{p,q}(p^2+q^2)^{-s}$ on every branch.
-[...]
-
-Lean: `b = L(α) - 1 = 2α - 1`. The closing comparison with El-Gammal's conjectures is commentary and is cut.
-Hypotheses RH, (Z1), (Z2), (Z3), (Z6). -/
-theorem ex_squares (hRH : RiemannHypothesis) (hZ1 : Z1) (hZ2 : Z2) (hZ3 : Z3) (hZ6 : Z6) :
-    (∀ α ∈ catalogueL Aff.twoL, ∃ r : ℝ, 0 < r ∧ ∀ s₁ ∈ slitDiscL α r, ∀ g : ℂ → ℂ,
-      IsAdmissibleGermOn (Dser WSq) (Aff.twoL.HL \ catalogueL Aff.twoL) Aff.twoL.RL g s₁ →
-      ∃ H : ℂ → ℂ, DifferentiableOn ℂ H (ball α r) ∧
-        g =ᶠ[𝓝 s₁] fun s => Xcoef Aff.twoL kerSq α s * Complex.log (s - α) + H s) ∧
-    (∀ α ∈ catalogueL Aff.twoL, 2 * α - 1 ≠ 1 →
-      deriv (Xcoef Aff.twoL kerSq α) α = 2 * cP 1 * cP (2 * α - 1) * bracket Aff.twoL kerSq α ∧
-        deriv (Xcoef Aff.twoL kerSq α) α ≠ 0) ∧
-    deriv (Xcoef Aff.twoL kerSq 1) 1 = 2 * kerSq 1 1 ∧ 2 * kerSq 1 1 = Real.pi ∧
-    ∀ (g : ℂ → ℂ) (s₁ : ℂ),
-      IsAdmissibleGermOn (Dser WSq) (Aff.twoL.HL \ catalogueL Aff.twoL) Aff.twoL.RL g s₁ →
-      ∀ y r : ℝ, 0 < r → s₁ ∈ ball (1 / 2 + (y : ℂ) * I) r →
-        ¬ GermExtendsMeromorphically g s₁ (ball (1 / 2 + (y : ℂ) * I) r) := by
-  sorry
 
 /-- **`cl:ex:S`**, the hypotheses (paper, verbatim):
 
@@ -1607,32 +1501,6 @@ theorem ex_S_hyp (hRH : RiemannHypothesis) (hZ1 : Z1) (hZ6 : Z6) :
       bracket Aff.twoOneL kerS 0 = 1 / 2 * (1 + Real.pi / 2) ∧
       H3 Aff.twoOneL kerS := by
   exact M4b.ex_S_hyp_proof hRH hZ1 hZ6
-
-/-- **`cl:ex:S`**, the conclusions (paper, verbatim):
-
-[...] and Theorem~\ref{cl:thm:class} gives: no germ of $S$ reached by continuation along a path in $\sigma>0$
-that starts in $\sigma>\frac12$ and avoids the pinches extends meromorphically to any disc centred on the
-imaginary axis, and every branch has the local model $X_\alpha\log(s-\alpha)+(\text{holomorphic})$ at every
-pinch, with $X'_{\rho/(2n)}\big(\tfrac\rho{2n}\big)=-\frac{\mu(n)m(\rho)}n\big[K(1-\tfrac\rho{4n})+K(\tfrac12+\tfrac\rho{4n})\big]$.
-Here more is true: this coefficient is non-zero at \emph{every} scaled-zero pinch, not only on a dense
-set. [...]
-
-Lean: the scaled-zero pinches of `L(s) = 2s + 1` are `ρ/(2n)`, `n ≥ 1` squarefree. Hypotheses RH, (Z1), (Z2), (Z3),
-(Z6). -/
-theorem ex_S (hRH : RiemannHypothesis) (hZ1 : Z1) (hZ2 : Z2) (hZ3 : Z3) (hZ6 : Z6) :
-    (∀ (g : ℂ → ℂ) (s₁ : ℂ),
-      IsAdmissibleGermOn (Dser WS) (Aff.twoOneL.HL \ catalogueL Aff.twoOneL) Aff.twoOneL.RL g s₁ →
-      ∀ y r : ℝ, 0 < r → s₁ ∈ ball ((y : ℂ) * I) r →
-        ¬ GermExtendsMeromorphically g s₁ (ball ((y : ℂ) * I) r)) ∧
-    (∀ α ∈ catalogueL Aff.twoOneL, ∃ r : ℝ, 0 < r ∧ ∀ s₁ ∈ slitDiscL α r, ∀ g : ℂ → ℂ,
-      IsAdmissibleGermOn (Dser WS) (Aff.twoOneL.HL \ catalogueL Aff.twoOneL) Aff.twoOneL.RL g s₁ →
-      ∃ H : ℂ → ℂ, DifferentiableOn ℂ H (ball α r) ∧
-        g =ᶠ[𝓝 s₁] fun s => Xcoef Aff.twoOneL kerS α s * Complex.log (s - α) + H s) ∧
-    ∀ n : ℕ, 1 ≤ n → Squarefree n → ∀ ρ ∈ NontrivialZeros,
-      deriv (Xcoef Aff.twoOneL kerS (ρ / (2 * n))) (ρ / (2 * n)) =
-          -(mu n * (zetaMult ρ : ℂ) / n) * (KS (1 - ρ / (4 * n)) + KS (1 / 2 + ρ / (4 * n))) ∧
-        deriv (Xcoef Aff.twoOneL kerS (ρ / (2 * n))) (ρ / (2 * n)) ≠ 0 := by
-  sorry
 
 /-- The hypotheses of `cl:thm:mero` for `T` (no quote of its own; the checks are those of `cl:ex:G`, "(K1) on
 `D_L`", "(K2): ...", and (R) for `D^log = T` is `nr:lem:MB`). (K1) is also proved outright (`K1_kerG`). Hypotheses RH
@@ -1684,11 +1552,8 @@ theorem prop_T0 (hRH : RiemannHypothesis) (hZ1 : Z1) (hZ2 : Z2) (hZ3 : Z3) (hZ6 
       ∃ s : ℂ, 2 < s.re ∧ T0 s ≠ 0 := by
   exact M4b.prop_T0_proof hRH hZ1 hZ2 hZ3 hZ6
 
-/-! The `cl:rem:order` statements below quote the remark as it stood when they were signed off. The paper's revision
-of 2026-10-20 (commit 46382fe) states these claims as Proposition `cl:prop:order`, with the constants
-`2c₁c_b(b-1)^r/(b(r+1))` at `1+b` and `(r!)²/(2r+1)!` at `2`, and keeps a short Remark `cl:rem:order`. The Lean
-statements are unchanged; the proposition also claims (K1)-(K4), (R) and the boundary for `G_r` for every `r`, which
-these statements do not cover. -/
+
+
 
 /-- **`cl:rem:order`**, the coefficient expansions (a Remark in the paper; verbatim):
 
@@ -1723,36 +1588,6 @@ Lean: (H3) for `L(s) = s` and `k₀`. Hypotheses RH, (Z1) (`c_b ≠ 0`, through 
 scaled-zero pinches comes from paper 1's `lem_density`, without (Z2), as for `thm_class_H3_of_K4` (choice 9). -/
 theorem rem_order_H3 (hRH : RiemannHypothesis) (hZ1 : Z1) : H3 Aff.idL k0 := by
   exact M4a.rem_order_H3_proof hRH hZ1
-
-/-- **`cl:rem:order`**, the boundary and local models of `G₀` (a Remark in the paper; verbatim):
-
-[...] and
-Theorem~\ref{cl:thm:class} gives: under RH, $\sigma=1$ is a natural boundary of $G_0$ on every branch, with
-local models $X_\alpha\log(s-\alpha)$ of order $\delta^2\log\delta$ at $1+b$, $b\ne1$, and $\delta^3\log\delta$ at $2$, in place of
-the $\delta\log\delta$ of $G$. [...]
-
-Lean: as `ex_G`, with `G₀ = Dser W0` and `k₀`: the local model at every pinch, and no admissible germ extends
-meromorphically to a disc centred on the line `σ = 1` (containing its base point). The orders are `rem_order_coeff`.
-Proved from `thm_class_i`, `thm_class_ii` (with (K1)–(K3) and (R) from `prop_T0`, (H2-log) from `H2a_k0` and
-`H2log_of_H2a`, (H3) from `rem_order_H3`) and `lem_J_ii` (every pinch is in `D_L`). Hypotheses RH, (Z1), (Z2), (Z3),
-(Z6). -/
-theorem rem_order_G0 (hRH : RiemannHypothesis) (hZ1 : Z1) (hZ2 : Z2) (hZ3 : Z3) (hZ6 : Z6) :
-    (∀ α ∈ catalogueL Aff.idL, ∃ r : ℝ, 0 < r ∧ ∀ s₁ ∈ slitDiscL α r, ∀ g : ℂ → ℂ,
-      IsAdmissibleGermOn G0 (Aff.idL.HL \ catalogueL Aff.idL) Aff.idL.RL g s₁ →
-      ∃ H : ℂ → ℂ, DifferentiableOn ℂ H (ball α r) ∧
-        g =ᶠ[𝓝 s₁] fun s => Xcoef Aff.idL k0 α s * Complex.log (s - α) + H s) ∧
-    ∀ (g : ℂ → ℂ) (s₁ : ℂ), IsAdmissibleGermOn G0 (Aff.idL.HL \ catalogueL Aff.idL) Aff.idL.RL g s₁ →
-      ∀ y r : ℝ, 0 < r → s₁ ∈ ball (1 + (y : ℂ) * I) r →
-        ¬ GermExtendsMeromorphically g s₁ (ball (1 + (y : ℂ) * I) r) := by
-  obtain ⟨hK1, hK2, hK3, -, -, hR, -⟩ := prop_T0 hRH hZ1 hZ2 hZ3 hZ6
-  have hH2 := H2log_of_H2a Aff.idL k0 H2a_k0
-  have hcl := thm_class_i hRH hZ1 hZ2 hZ3 Aff.idL k0 W0 hK1 hK2 hK3 hR hH2
-  refine ⟨fun α hα => hcl.2 α ⟨hα, (lem_J_ii hRH Aff.idL k0 hK1 hα).1⟩, ?_⟩
-  intro g s₁ hg y r hr hs₁
-  refine thm_class_ii hRH hZ1 hZ2 hZ3 Aff.idL k0 W0 hK1 hK2 hK3 hR hH2 (rem_order_H3 hRH hZ1) g s₁ hg
-    (1 + (y : ℂ) * I) ?_ r hr hs₁
-  show (Aff.idL.app (1 + (y : ℂ) * I)).re = 1
-  simp [idL_app]
 
 /-- **`cl:rem:order`**, the `r`-th power kernels: coefficient expansion (a Remark in the paper; verbatim):
 
@@ -1794,27 +1629,6 @@ decay in (K2)". (K1), (H2a), (K3) for `k_r` are proved outright (`K1_kr`, `H2a_k
 (choice 1), (Z6) (Stirling). -/
 theorem rem_order_kr_K2 (hRH : RiemannHypothesis) (hZ6 : Z6) (r : ℕ) : K2 Aff.idL (kr r) := by
   exact M4a.rem_order_kr_K2_proof hRH hZ6 r
-
-/-- **`cl:rem:order`**, the `r`-th power kernels: the local model (a Remark in the paper; see `rem_order_kr_coeff`
-for the quote).
-
-Lean: for any weight `W` whose kernel is `k_r` (the paper's "the kernel of a finite combination of the weights
-`p^iq^j(p+q)^{-s-i-j}`"; formally (R) for `k_r` with `F = P`, the unweighted logarithmic class, as for `G₀`), the
-local model at every pinch is `X_α log(s - α) + H` with `X_α = Xcoef Aff.idL (kr r) α`, whose order at `α = 1 + b`
-is `δ^{r+1}` (`rem_order_kr_coeff`, `rem_order_kr_coeff_ne`). Stated for every `r ∈ ℕ` (`r = 0` is the kernel `K_s`).
-The paper claims no natural boundary for these series, so none is stated. Proved from `thm_class_i` (with
-`K1_kr`, `rem_order_kr_K2`, `K3_kr`, and (H2-log) from `H2a_kr` and `H2log_of_H2a`) and `lem_J_ii`. Hypotheses RH,
-(Z1), (Z2), (Z3), (Z6). -/
-theorem rem_order_kr_model (hRH : RiemannHypothesis) (hZ1 : Z1) (hZ2 : Z2) (hZ3 : Z3) (hZ6 : Z6) (r : ℕ)
-    (W : ℂ → ℕ → ℕ → ℂ) (hR : HypR Aff.idL (kr r) W P) :
-    ∀ α ∈ catalogueL Aff.idL, ∃ ε : ℝ, 0 < ε ∧ ∀ s₁ ∈ slitDiscL α ε, ∀ g : ℂ → ℂ,
-      IsAdmissibleGermOn (Dser W) (Aff.idL.HL \ catalogueL Aff.idL) Aff.idL.RL g s₁ →
-      ∃ H : ℂ → ℂ, DifferentiableOn ℂ H (ball α ε) ∧
-        g =ᶠ[𝓝 s₁] fun s => Xcoef Aff.idL (kr r) α s * Complex.log (s - α) + H s := by
-  have hK1 := K1_kr r
-  have hcl := thm_class_i hRH hZ1 hZ2 hZ3 Aff.idL (kr r) W hK1 (rem_order_kr_K2 hRH hZ6 r) (K3_kr r) hR
-    (H2log_of_H2a Aff.idL (kr r) (H2a_kr r))
-  exact fun α hα => hcl.2 α ⟨hα, (lem_J_ii hRH Aff.idL (kr r) hK1 hα).1⟩
 
 /-- **`cl:lem:Qleft`** (paper, verbatim):
 
@@ -1887,7 +1701,7 @@ natural boundary of $T_0$ under RH and \textup{(F)}.
 
 Lean: for every holomorphic continuation of `D_H`, resp. of `T₀`, to `ℍ`. Hypotheses (F) (the paper's), (Z1), (Z2),
 (Z3), (Z6), and Littlewood's gap theorem `ZLittlewood`, which the proof uses ("By Littlewood's theorem") and which is
-not among (Z1)–(Z7); the revised paper (46382fe, 2026-10-20) lists it as (Z8). -/
+not among (Z1)–(Z7); the paper lists it as (Z8). -/
 theorem thm_filter_iii (hRH : RiemannHypothesis) (hZ1 : Z1) (hZ2 : Z2) (hZ3 : Z3) (hZ6 : Z6)
     (hL : ZLittlewood) (hF : HypF)
     (H : MvPolynomial (Fin 2) ℂ) (hH0 : H ≠ 0) (hHs : ∀ z w, evalH H z w = evalH H w z)
@@ -1918,7 +1732,8 @@ theorem thm_filter_iv (hRH : RiemannHypothesis) (hZ1 : Z1) (hZ2 : Z2) (hZ3 : Z3)
         meromorphicOrderAt f 1 = -1 ∧ HasResidue f 1 (Lambda0 : ℂ) := by
   exact M5.thm_filter_iv_proof hRH hZ1 hZ2 hZ3 hZ6
 
-/-- **`D_H` as a double prime series** (the first remark after `cl:thm:filter`; paper, verbatim):
+/--
+**`D_H` as a double prime series** (the first remark after `cl:thm:filter`; paper, verbatim):
 
 Three remarks. First, for $\sigma>2$ the function $D_H$ is a double prime series: writing $H$ in the basis of
 rising factorials, $H(z,w)=\sum_{i,j}h_{ij}\,z^{(i)}w^{(j)}$ with $z^{(i)}=z(z+1)\cdots(z+i-1)$, the computation in the
@@ -1926,16 +1741,7 @@ proof of Proposition~\ref{cl:prop:T0} (the kernel of $p^iq^j(p+q)^{-s-i-j}$ is $
 gives $D_H(s)=\sum_{p,q}\log p\log q\,W_H(p,q;s)$ with
 $W_H(p,q;s)=\sum_{i,j}h_{ij}\,\frac{\Gamma(s+i+j)}{\Gamma(s)}\,p^iq^j(p+q)^{-s-i-j}$, and hypothesis (R) holds for it as for
 $W_0$. [...]
-
-Lean: `H` as in `cl:thm:filter` (complex coefficients, as the paper allows), given in the rising-factorial basis by
-`h` (`IsRisingRep H N h`; `isRisingRep_H0` and `WH_H0` check `H₀`). For `σ > 2`: the series `∑ log p log q W_H`
-converges absolutely, equals `D_H`, is holomorphic on `σ > 2`, and equals the integral `(cl:eq:Dw)` with kernel `k_H`
-for every `c ∈ (1, σ - 1)` on `R_L ∩ D_L` (the parts of (R) other than reality). The reality clause of (R) is
-`filter_series_real`, under real coefficients only: for complex coefficients it is false (`D_{iH₀} = iT₀` is not
-real at the large real `s` where `T₀(s) ≠ 0`, by the proof of `cl:prop:T0`); see `STATEMENTS-REVIEW-P2.md`, section
-5. The conditions on `H` (non-zero, symmetric, `H(1,w) ≡ 0`) are the paper's context and are not used by the
-argument. Hypotheses RH (choice 1), (Z6) (as for `nr:lem:MB`). The paper text quoted is the text at sign-off; the revision of 2026-10-20 (46382fe) restricts
-the reality clause to real coefficients. -/
+-/
 theorem filter_series (hRH : RiemannHypothesis) (hZ6 : Z6)
     (H : MvPolynomial (Fin 2) ℂ) (hH0 : H ≠ 0) (hHs : ∀ z w, evalH H z w = evalH H w z)
     (hH1 : ∀ w, evalH H 1 w = 0) (N : ℕ) (h : ℕ → ℕ → ℂ) (hrep : IsRisingRep H N h) :
@@ -1952,7 +1758,7 @@ theorem filter_series (hRH : RiemannHypothesis) (hZ6 : Z6)
 Lean: under real coefficients of `H`, all of (R) for `k_H`, `W_H` and `Q`, including "real on `R_L ∩ ℝ`", and `D_H`
 real at real `s > 2`. The paper's "(R) holds for it as for `W_0`" is stated without this restriction, and is false
 for non-real coefficients (`filter_series`, section 5 of the review notes); this statement is the corrected claim.
-The revised paper (46382fe, 2026-10-20) now states the restriction to real coefficients. Hypotheses RH (choice 1),
+The paper states the restriction to real coefficients. Hypotheses RH (choice 1),
 (Z6). -/
 theorem filter_series_real (hRH : RiemannHypothesis) (hZ6 : Z6)
     (H : MvPolynomial (Fin 2) ℂ) (hH0 : H ≠ 0) (hHs : ∀ z w, evalH H z w = evalH H w z)
@@ -2128,35 +1934,6 @@ theorem intro_thm_C (hZ1 : Z1) (hZ2 : Z2) (hZ3 : Z3) (hZ6 : Z6) (hZ7 : Z7) :
             meromorphicOrderAt Tt (1 + 1 / (k : ℂ)) = -1 ∧ HasResidue Tt (1 + 1 / (k : ℂ)) (2 * mu k)) :=
   ⟨fun hRH => thm_real_a hRH hZ1 hZ2 hZ3 hZ6, fun h => thm_real_b hZ1 hZ2 hZ3 hZ6 hZ7 h,
     thm_test hZ1 hZ2 hZ3 hZ6⟩
-
-/-- **`intro:thm:D`** (paper, verbatim):
-
-Assume RH, the hypotheses \textup{(K1)}, \textup{(K2)}, \textup{(K3)}, \textup{(R)} and \textup{(H2-log)}
-of Section~\ref{cl:sec:setting}, and \textup{(H3)}: every point of the line $\Re L(s)=1$ is a limit of
-scaled-zero pinches $\alpha$ with $X_\alpha\not\equiv0$. Then near every pinch $\alpha$ in $D_L$ every branch of
-$D$ has the form $X_\alpha(s)\log(s-\alpha)+(\text{holomorphic})$, with the same $X_\alpha$ for every branch, and
-no branch extends meromorphically to any disc centred on a point of the line $\Re L(s)=1$.
-Hypothesis \textup{(H3)} is used for the last assertion only; the local form, with its independence of
-the branch, holds under RH, \textup{(K1)}--\textup{(K3)}, \textup{(R)} and \textup{(H2-log)}.
-Hypothesis \textup{(H3)} holds under \textup{(K4)} when $\mathfrak b\not\equiv0$.
-
-Lean: the local form of `thm_class_i`, then `thm_class_ii` under (H3), then `thm_class_H3_of_K4`; proved from them.
-(A LaTeX `%` comment line between the second and third sentences of the source is omitted from the quote.) -/
-theorem intro_thm_D (hRH : RiemannHypothesis) (hZ1 : Z1) (hZ2 : Z2) (hZ3 : Z3) (A : Aff)
-    (k : ℂ → ℂ → ℂ) (W : ℂ → ℕ → ℕ → ℂ) (hK1 : K1 A k) (hK2 : K2 A k) (hK3 : K3 A k)
-    (hR : HypR A k W P) (hH2 : H2log A k) :
-    (∀ α ∈ catalogueL A ∩ A.DL, ∃ r : ℝ, 0 < r ∧
-      ∀ s₁ ∈ slitDiscL α r, ∀ g : ℂ → ℂ,
-        IsAdmissibleGermOn (Dser W) (A.HL \ catalogueL A) A.RL g s₁ →
-        ∃ H : ℂ → ℂ, DifferentiableOn ℂ H (ball α r) ∧
-          g =ᶠ[𝓝 s₁] fun s => Xcoef A k α s * Complex.log (s - α) + H s) ∧
-    (H3 A k → ∀ (g : ℂ → ℂ) (s₁ : ℂ), IsAdmissibleGermOn (Dser W) (A.HL \ catalogueL A) A.RL g s₁ →
-      ∀ s₀ ∈ A.lineL, ∀ r : ℝ, 0 < r → s₁ ∈ ball s₀ r →
-        ¬ GermExtendsMeromorphically g s₁ (ball s₀ r)) ∧
-    (K4 k → (∃ s ∈ A.DL, bracket A k s ≠ 0) → H3 A k) :=
-  ⟨(thm_class_i hRH hZ1 hZ2 hZ3 A k W hK1 hK2 hK3 hR hH2).2,
-    fun hH3 => thm_class_ii hRH hZ1 hZ2 hZ3 A k W hK1 hK2 hK3 hR hH2 hH3,
-    fun hK4 hb => thm_class_H3_of_K4 hRH hZ1 A k hK1 hK4 hb⟩
 
 /-- **`intro:thm:F`** (paper, verbatim):
 

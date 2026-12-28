@@ -1,9 +1,13 @@
-import GoldbachBoundaries.ResidueClass.MixedRigidity
-import Mathlib.Topology.Algebra.InfiniteSum.Basic
+module
+
+public import GoldbachBoundaries.ResidueClass.MixedRigidity
+public import Mathlib.Topology.Algebra.InfiniteSum.Basic
 
 /-! # Dense nonzero atoms from rigidity of the mixed ratios -/
 
 open Complex ComplexConjugate Set
+
+public section
 
 namespace GoldbachBoundaries.ResidueClass
 

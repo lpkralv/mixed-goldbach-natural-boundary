@@ -1,8 +1,8 @@
-import GoldbachBoundaries.PhiR.Proof.M1Mellin
+module
+
+public import GoldbachBoundaries.PhiR.Proof.M1Mellin
 
 /-!
-# Filler B (A4-15): shared helpers for the M2 and M5 lemmas
-
 * `fillB_zeta_ne_zero_imI`: `ζ(iτ) ≠ 0` for real `τ ≠ 0` (functional equation at `1 - iτ`).
 * `fillB_analyticAt_Gamma_of_im_ne_zero`: `Γ` is analytic off the real axis.
 * `fillB_analyticAt_negLogDerivZeta_shift`: `ψ(s - r + 1)` is analytic on `σ > r - 1` off `phiRPoles r` (no RH).
@@ -15,7 +15,7 @@ import GoldbachBoundaries.PhiR.Proof.M1Mellin
   import the filled lemmas without an import cycle.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

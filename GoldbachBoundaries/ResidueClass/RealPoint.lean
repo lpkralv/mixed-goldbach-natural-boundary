@@ -1,9 +1,13 @@
-import GoldbachBoundaries.ResidueClass.HigherReduction
-import Batteries.Tactic.OpenPrivate
+module
 
-/-! # The regularized real limit for the class-one series (FF4-46.13) -/
+public import GoldbachBoundaries.ResidueClass.HigherReduction
+public import Batteries.Tactic.OpenPrivate
+import all GoldbachBoundaries.ResidueClass.HigherReduction
+import Mathlib.Analysis.Calculus.Deriv.Star
 
-noncomputable section
+/-! # The regularized real limit for the class-one series -/
+
+@[expose] public noncomputable section
 
 open Complex ComplexConjugate Filter Set MeasureTheory Topology
 
@@ -17,15 +21,14 @@ def phiRMainTail (q r : ℕ) (s : ℂ) : ℂ :=
     (r.choose 2 : ℂ) * principalWeight q ^ (r - 2) * tailMellin q 2 (s - r + 2) +
     ((r : ℂ) * (r - 2 : ℂ)) * principalWeight q ^ (r - 1) * tailMellin q 1 (s - r + 1)
 
-/-- The subtraction `𝔐_r(s; q)` of FF4-46.13 under ordinary GRH, including the tail
+/-- The subtraction `𝔐_r(s; q)` under ordinary GRH, including the tail
 term. Here `principalWeight q = 1 / φ(q)` and the argument of `D` is `s - r + 1`. -/
 def phiRMain (q r : ℕ) [NeZero q] (s : ℂ) : ℂ :=
   ((r : ℂ) * principalWeight q ^ (r - 1) * (Gamma (s - r + 1) * D q (s - r + 1)) -
     ((r : ℂ) - 1) * principalWeight q ^ r / (s - r) + phiRMainTail q r s) / Gamma s
 
 -- Reuse the reduction's internal Mellin estimate without changing its source module.
-open private higherRemainder higherCoefficient higherCorrection binaryFactor linearFactor
-  constantFactor differentiableOn_higherRemainder from GoldbachBoundaries.ResidueClass.HigherReduction
+open private differentiableOn_higherRemainder from GoldbachBoundaries.ResidueClass.HigherReduction
 
 private def higherSmallMellin (q r : ℕ) (s : ℂ) : ℂ :=
   ∫ x in Ioc (0 : ℝ) 1, higherTail q r x * (x : ℂ) ^ (s - 1)
@@ -257,7 +260,7 @@ private theorem tendsto_sub_main_at_real (hGRH : GRH q) (hZ3 : Paper2.Z3)
   rw [phiRContinuation_sub_main hr hpoint, show s₀ + η - r + 2 = 1 + (η : ℂ) by dsimp [s₀]; ring]
   ring
 
-/-- **FF4-46.13.** The right-hand real limit of the regularized class-one series
+/-- The right-hand real limit of the regularized class-one series
 equals the strictly positive sum of the squared aggregate Gamma weights with
 the stated totient and factorial normalization. -/
 theorem phiR_sub_main_real_limit (_hq : 2 ≤ q) (hGRH : GRH q) (hZ3 : Paper2.Z3)

@@ -1,16 +1,15 @@
-import GoldbachBoundaries.Phi2.Proof.M3Radial
-import GoldbachBoundaries.Phi2.Fill.pairAtom_neg
-import GoldbachBoundaries.Phi2.Fill.pairAtom_eq_two_tsum
-import GoldbachBoundaries.Phi2.Fill.Aidx_bin_le
-import GoldbachBoundaries.Phi2.Fill.sum_bKer_ne_zero
+module
 
-/-! Filler D: `pairAtom_ne_zero_of_large` (`M4NonCancel.lean`), FF4-13.2. `K` from `Aidx_bin_le`, `U` from
-`sum_bKer_ne_zero`, `H = max Y U`. For `τ > 0`: `pairAtom_eq_two_tsum`, then `sum_bKer_ne_zero` on `A_τ` with
-`u₀ = min A_τ` (non-empty from a pair; the minimum exists because the part of `A_τ` below any point is a finite union
-of unit fibres; every `u ∈ A_τ` exceeds `H ≥ U`, being the modulus of an ordinate of the pair `(ρ + iτ, ρ̄)`). For
-`τ < 0`: `pairAtom_neg`, and conjugation `(ρ, ρ') ↦ (ρ̄, ρ̄')` carries `pairIdx τ` to `pairIdx (-τ)`. -/
+public import GoldbachBoundaries.Phi2.Proof.M3Radial
+public import GoldbachBoundaries.Phi2.Fill.pairAtom_neg
+public import GoldbachBoundaries.Phi2.Fill.pairAtom_eq_two_tsum
+public import GoldbachBoundaries.Phi2.Fill.Aidx_bin_le
+public import GoldbachBoundaries.Phi2.Fill.sum_bKer_ne_zero
 
-noncomputable section
+
+
+
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics ComplexConjugate
 
@@ -74,11 +73,8 @@ private lemma fillDl_one_le_zetaMult {ρ : ℂ} (hρ : ρ ∈ NontrivialZeros) :
   one_le_zetaMult_of_zero (fun h => by
     have := hρ.2.2; rw [h, Complex.one_re] at this; exact lt_irrefl _ this) hρ.1
 
-/-- **FF4-13.2, the non-cancellation lemma** (RH, (Z2)): for each `Y > 0` there is `H ≥ Y` such that `μ{τ} ≠ 0`
-whenever `0 < |τ| ≤ Y`, `τ` has a representation, and every representation has both ordinates of modulus `> H`.
-Positive `τ`: `pairAtom_eq_two_tsum`, then `sum_bKer_ne_zero` on `A_τ` with `u₀ = min A_τ` (exists: `A_τ` is non-empty
-and has finitely many points in each unit interval, `Aidx_bin_le`), `K` from `Aidx_bin_le`, `H = max Y U`. Negative
-`τ`: `pairAtom_neg`, and `(ρ, ρ') ↦ (ρ̄, ρ̄')` maps `pairIdx (-τ)` onto `pairIdx τ` preserving `|γ|`. Size 80–150. -/
+
+
 theorem pairAtom_ne_zero_of_large (hRH : RiemannHypothesis) (hZ2 : Z2) {Y : ℝ} (hY : 0 < Y) :
     ∃ H : ℝ, Y ≤ H ∧ ∀ τ : ℝ, τ ≠ 0 → |τ| ≤ Y → Nonempty (pairIdx τ) →
       (∀ p : pairIdx τ, H < |(p.1.1 : ℂ).im| ∧ H < |(p.1.2 : ℂ).im|) → pairAtom τ ≠ 0 := by

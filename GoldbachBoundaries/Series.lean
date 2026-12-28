@@ -1,8 +1,8 @@
-import GoldbachBoundaries.Defs
+module
+
+public import GoldbachBoundaries.Defs
 
 /-!
-# The series `P` and `Q` on `Re z > 1` (A4-12 Milestone 2, part G1)
-
 Paper 1, `lem:identities` (a), and the analytic facts about `P`, `Q` that it rests on.
 
 * `summable_P_terms`, `summable_Q_terms` (and the `norm` versions): the series defining `P`, `Q`
@@ -26,7 +26,7 @@ summed once with `p` outermost (the inner double sum is `∑_N p^{-Nz} ∑_{d �
 prime powers `p^{j+1}`, `tsum_eq_tsum_primes_pow`).
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set ArithmeticFunction LSeries
 open scoped LSeries.notation

@@ -1,10 +1,12 @@
-import GoldbachBoundaries.ResidueClass.MixedModFive
-import GoldbachBoundaries.ResidueClass.MixedHighPairGeneral
-import GoldbachBoundaries.ResidueClass.MixedCyclotomic
+module
+
+public import GoldbachBoundaries.ResidueClass.MixedModFive
+public import GoldbachBoundaries.ResidueClass.MixedHighPairGeneral
+public import GoldbachBoundaries.ResidueClass.MixedCyclotomic
 
 /-! # High oriented pairs with cyclotomic character weights -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex ComplexConjugate
 open GoldbachBoundaries.Phi2Proof (bKer)

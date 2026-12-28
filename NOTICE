@@ -1,0 +1,6 @@
+This branch uses the dependency pins of the class-one Goldbach formalization in https://github.com/lpkralv/phase-cone. Lake fetches the zeta project by Salvatore Mercuri and Bhavik Mehta. The mixed Goldbach proof does not require a low-zero certificate.
+
+Mercuri and Mehta, "Certifying the Riemann hypothesis up to bounded height in Lean", 2026.
+https://github.com/smmercuri/zeta
+
+The zeta project is licensed under the Apache License, Version 2.0; see LICENSE for the license text.

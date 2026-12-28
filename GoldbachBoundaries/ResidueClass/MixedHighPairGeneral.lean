@@ -1,8 +1,10 @@
-import GoldbachBoundaries.ResidueClass.MixedHighPair
+module
+
+public import GoldbachBoundaries.ResidueClass.MixedHighPair
 
 /-! # Two high contributions with logarithmic separation -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex ComplexConjugate
 open GoldbachBoundaries.Phi2Proof (bKer)

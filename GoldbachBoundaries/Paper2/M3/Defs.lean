@@ -1,13 +1,13 @@
-import GoldbachBoundaries.Paper2.M2.Skeleton
-import GoldbachBoundaries.Paper2.M1.Skeleton
-import GoldbachBoundaries.TIdentity.Assembly
+module
+
+public import GoldbachBoundaries.Paper2.M2.Skeleton
+public import GoldbachBoundaries.Paper2.M1.Skeleton
+public import GoldbachBoundaries.TIdentity.Assembly
 
 /-!
 # Paper 2, Milestone M3 (Theorem C of paper 2): definitions
 
-A4-12 Milestone P2-2, third proof milestone. Plan: the M3 section of `P2-PLAN.md` (beside `lean/`).
-
-M3 closes the statements of `Paper2/Statements.lean` behind Theorem C (`sec-T.tex` Section 3.7, "Off-line zeros and
+M3 closes the statements of `Paper2/Statements.lean` behind Theorem C (Section 3.7, "Off-line zeros and
 the real axis", and `nr:prop:dichotomy`(ii)): `lem_A`, `thm_real_a`, `thm_real_b`, `lem_hsq`, `lem_Landau`, `thm_test`,
 `cor_test`, `rem_classical_ii`, `rem_classical_iii`, `rem_dichotomy_ii`, and `cor_one_add_RH` (Section 3.3). With
 them `intro_thm_C` of `Paper2/Statements.lean` is proved.
@@ -35,7 +35,7 @@ Paper 1's `TIdentity` library has the same functions under other names: `Theta =
 the function `N(z)` of Step 3 of `nr:thm:test`.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

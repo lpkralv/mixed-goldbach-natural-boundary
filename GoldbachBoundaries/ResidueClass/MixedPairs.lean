@@ -1,10 +1,12 @@
-import GoldbachBoundaries.ResidueClass.MixedWeights
-import GoldbachBoundaries.ResidueClass.MixedDensity
-import Mathlib.Topology.Algebra.InfiniteSum.Constructions
+module
+
+public import GoldbachBoundaries.ResidueClass.MixedWeights
+public import GoldbachBoundaries.ResidueClass.MixedDensity
+public import Mathlib.Topology.Algebra.InfiniteSum.Constructions
 
 /-! # Orienting pairs in a mixed Goldbach atom -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Set
 

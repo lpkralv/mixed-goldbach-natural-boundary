@@ -1,7 +1,12 @@
 # Natural boundaries for mixed Goldbach series with two contributing zero pairs
 
 This is the Lean 4 companion to Louis P. Slothouber’s paper of the same title.
-Start with [MixedBoundary.lean](GoldbachBoundaries/ResidueClass/MixedBoundary.lean).
+Read the paper on [Hexagon](https://hexagonmath.org/2612.10550v1) or
+[Zenodo](https://doi.org/10.5281/zenodo.25728684).
+
+This branch prepares the proof for Palomar with Lean 4.35.0. The paper cites
+[v1.0](https://github.com/lpkralv/mixed-goldbach-natural-boundary/tree/v1.0),
+which uses Lean 4.34.0. Start with [MixedBoundary.lean](GoldbachBoundaries/ResidueClass/MixedBoundary.lean).
 It contains both theorem statements and the final steps of their proofs.
 
 For a fixed modulus `q ≥ 2` and an invertible residue `b`, the two summands
@@ -48,18 +53,24 @@ from the repository root.
 
 ```sh
 lake exe cache get
-lake build GoldbachBoundaries.ResidueClass.MixedBoundary
+lake build GoldbachBoundaries Challenge Solution
 bash scripts/check_axioms.sh
 ```
 
 The optional first command fetches prebuilt dependencies. The project uses
-Lean 4.34.0. The [manifest](lake-manifest.json) pins Mathlib and
+Lean 4.35.0. The [manifest](lake-manifest.json) pins Mathlib and
 PrimeNumberTheoremAnd along with their dependencies.
 
-The build warns about unfinished proofs (`sorry`) in the older
-`GoldbachBoundaries/Paper2/Statements.lean` and in PrimeNumberTheoremAnd.
+[Challenge.lean](Challenge.lean) states the two problems for comparison.
+Its two `sorry` placeholders are intentional. [Solution.lean](Solution.lean)
+supplies the continuations from the library. It imports no challenge stubs.
+The comparison covers the general theorem and its modulo-five specialization.
+The [comparator configuration](comparator.json) leaves `definition_names`
+empty so Lean compares the bodies of definitions used in the statements.
+The library also uses code from the [class-one development](https://github.com/lpkralv/phase-cone/tree/palomar-v4.35).
+The external PrimeNumberTheoremAnd dependency contains unfinished proofs.
 The final command runs `lake env lean Audit.lean` and checks every declaration
-in the table. It rejects missing reports and any axiom outside `propext`,
+in the table and both solutions. It rejects missing reports and any axiom outside `propext`,
 `Classical.choice` and `Quot.sound`, including `sorryAx`. The analytic assumptions appear as arguments in the
 theorem signatures.
 

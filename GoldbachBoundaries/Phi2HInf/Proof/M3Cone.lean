@@ -1,9 +1,11 @@
-import GoldbachBoundaries.Phi2HInf.Fill.collision_family
-import GoldbachBoundaries.Paper2.Statements
+module
 
-/-! Route B §5, FF4-37.22. `norm_bKer_asymp` bounds the COMPLEX error, including phase.
-The common rotation depends on `τ,u₀` alone, not on the real parts of a selected head term. -/
-noncomputable section
+public import GoldbachBoundaries.Phi2HInf.Fill.collision_family
+public import GoldbachBoundaries.Paper2.Statements
+
+
+
+public noncomputable section
 open Complex Filter Topology Set Metric
 namespace GoldbachBoundaries.Phi2HInf
 open GoldbachBoundaries Paper2 Phi2Proof

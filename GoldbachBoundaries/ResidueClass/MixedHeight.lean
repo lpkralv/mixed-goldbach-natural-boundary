@@ -1,9 +1,13 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 /-! # Height bounds from exponential decay and logarithmic coefficient growth -/
 
 open Filter Asymptotics
+
+public section
 
 namespace GoldbachBoundaries.ResidueClass
 

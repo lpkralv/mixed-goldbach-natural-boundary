@@ -1,26 +1,20 @@
-import GoldbachBoundaries.PhiR.Defs
-import GoldbachBoundaries.PhiR.Proof.M3Boundary
-import GoldbachBoundaries.PhiR.Proof.M4Reduction
-import GoldbachBoundaries.PhiR.Proof.M5Radial
-import GoldbachBoundaries.Phi2.Statement
+module
+
+public import GoldbachBoundaries.PhiR.Defs
+public import GoldbachBoundaries.PhiR.Proof.M3Boundary
+public import GoldbachBoundaries.PhiR.Proof.M4Reduction
+public import GoldbachBoundaries.PhiR.Proof.M5Radial
+public import GoldbachBoundaries.Phi2.Statement
 
 /-!
-# A4-15: under RH, `Re s = r - 1` is a natural boundary of `Φ_r` for every `r ≥ 2` (FF4-15.1 to FF4-15.3)
-
-Source: the earlier Goldbach working notes, FF4-15.1 (reduction identity), FF4-15.2 (main theorem),
-FF4-15.3 (radial limit); proof in `report-sol.md` §3–4 (the Mellin route). Plan: `A4-12-lean-boundaries/PHIR-PLAN.md`.
-
 `phiR_natural_boundary` has the shape of `phi2_natural_boundary` with `ℍ = {σ > 1}`, `σ > 2`, `σ = 1`, `phi2Poles`,
 `HasPhi2Residues` replaced by `{σ > r - 1}`, `σ > r`, `σ = r - 1`, `phiRPoles r`, `HasPhiRResidues r`, and the same four
 hypotheses: RH and the classical premises (Z2), (Z3), `ZLittlewood` (`Paper2/Defs.lean`), which enter only through
 `Phi2Proof.phi2_boundary`. For `r = 2` it is `phi2_natural_boundary` (`phiR_natural_boundary_two`, a real proof from
 `phi2_natural_boundary` alone).
-
-Status (integrated, 2026-11-03): the proofs below are real, from the lemmas of `PhiR/Proof/`, whose filled proofs are in
-`PhiR/Fill/` (`PHIR-PLAN.md` §3 lists them). Quality gate passed 2026-11-03.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric
 
@@ -69,8 +63,8 @@ theorem hasPhiRResidues_two_iff (v : ℂ → ℂ) : HasPhiRResidues 2 v ↔ HasP
 theorem phiRPoles_subset (r : ℕ) : phiRPoles r ⊆ halfPlane ((r : ℝ) - 1) :=
   PhiRProof.phiRPoles_subset_halfPlane r
 
-/-- `P_j(s) ≠ 0` for `Re s > j`: the coefficients `1/P_{r-1}`, `C(r,2)/P_{r-2}` of FF4-15.1 have their poles at
-`1, …, r - 1` and `1, …, r - 2`, off the line `σ = r - 1` except for `s = r - 1` itself in the first case. -/
+
+
 theorem polyP_ne_zero {j : ℕ} {s : ℂ} (hs : (j : ℝ) < s.re) : polyP j s ≠ 0 := by
   rw [polyP, Finset.prod_ne_zero_iff]
   intro l hl h
@@ -81,18 +75,11 @@ theorem polyP_ne_zero {j : ℕ} {s : ℂ} (hs : (j : ℝ) < s.re) : polyP j s �
 
 /-! ## The theorems -/
 
-/-- **FF4-15.2** (`findings.md`, A4-15): *under RH alone, for every `r ≥ 2`, `Re s = r − 1` is a natural boundary of
-`Φ_r`: no meromorphic function on any disc centred on the line agrees with `Φ_r` to the right of it*, where
-`Φ_r(s) = ∑_{k_1, …, k_r ≥ 1} Λ(k_1)⋯Λ(k_r)(k_1 + ⋯ + k_r)^{-s}`. With the continuation that FF4-15.1 gives:
-
+/--
 Assume RH. Then `Φ_r` continues from `σ > r` to a meromorphic function on `σ > r - 1` whose poles are exactly `r` and
 `r - 1 + ρ` (`ρ` a non-trivial zero), all simple, with residue `1/(r-1)!` at `r` and `-r m(ρ)Γ(ρ)/Γ(ρ + r - 1)` at
 `r - 1 + ρ`; and `σ = r - 1` is a natural boundary of every meromorphic continuation of `Φ_r` to `σ > r - 1`.
-
-Lean: the shape of `phi2_natural_boundary` (existence clause with poles and residues; boundary clause for every
-meromorphic `F` on `σ > r - 1` agreeing with the series off a discrete subset of `σ > r`), with the same premises.
-The pole and residue description is derived from FF4-15.1 (`PHIR-PLAN.md` §1); `findings.md` states only the
-continuation. -/
+-/
 theorem phiR_natural_boundary (hRH : RiemannHypothesis) (hZ2 : Z2) (hZ3 : Z3) (hL : ZLittlewood) {r : ℕ}
     (hr : 2 ≤ r) :
     (∃ F : ℂ → ℂ, MeromorphicOn F (halfPlane ((r : ℝ) - 1)) ∧ EqOn F (PhiR r) (halfPlane r) ∧
@@ -123,7 +110,7 @@ theorem phiR_natural_boundary_two (hRH : RiemannHypothesis) (hZ2 : Z2) (hZ3 : Z3
   simp only [hasPhiRResidues_two_iff]
   exact phi2_natural_boundary hRH hZ2 hZ3 hL
 
-/-- **Corollary (classical form)**, after `phi2_natural_boundary_classical` in `Phi2NB`: let `F` be a meromorphic
+/-- **Corollary (classical form)**: let `F` be a meromorphic
 continuation of `Φ_r` to `σ > r - 1` (meromorphic there and equal to `Φ_r` on `σ > r`). Then for every point
 `r - 1 + iτ` of the line and every `ε > 0`, no function meromorphic on the disc `|s - (r - 1 + iτ)| < ε` coincides
 with `F` at every point of the disc with `σ > r - 1`. -/
@@ -142,10 +129,8 @@ theorem phiR_natural_boundary_classical (hRH : RiemannHypothesis) (hZ2 : Z2) (hZ
   filter_upwards [self_mem_codiscreteWithin (ball ((r : ℂ) - 1 + τ * I) ε ∩ halfPlane ((r : ℝ) - 1))]
     with s hs using hgF hs
 
-/-- **FF4-15.2, pointwise clause** (RH only): for every meromorphic continuation `F` of `Φ_r` to `σ > r - 1` and
-every `τ`, `F` has no meromorphic extension across `r - 1 + iτ` iff the continuation `Phi2c` of `Φ₂` has none across
-`1 + iτ`. (`findings.md` states this for `τ ≠ 0` with "singular point"; with the meromorphic notion of extension used
-throughout it holds at every `τ`. See `PHIR-PLAN.md` §5.) -/
+
+
 theorem phiR_singular_iff (hRH : RiemannHypothesis) {r : ℕ} (hr : 2 ≤ r) (F : ℂ → ℂ)
     (hF : MeromorphicOn F (halfPlane ((r : ℝ) - 1))) (hFΦ : F =ᶠ[codiscreteWithin (halfPlane r)] PhiR r)
     (τ : ℝ) :
@@ -154,11 +139,8 @@ theorem phiR_singular_iff (hRH : RiemannHypothesis) {r : ℕ} (hr : 2 ≤ r) (F 
   rw [PhiRProof.noMeromorphicExtensionAt_PhiR_iff hRH hr F hF hFΦ (by simp),
     show (r : ℂ) - 1 + τ * I - (((r : ℝ) - 2 : ℝ) : ℂ) = 1 + τ * I by push_cast; ring]
 
-/-- **FF4-15.1, the reduction identity** (RH): for `r ≥ 3` there is `R_r` holomorphic on `σ > r - 3/2`, bounded on
-every half-strip `σ ≥ a > r - 3/2`, `T ≤ t ≤ T + 1` (the bound may depend on `a`, `T`), with
-`Φ_r(s) = A_r/(r-1)! · ζ(s-r+1) + r(r-2)/P_{r-1}(s) · (ζ'/ζ)(s-r+1) + C(r,2)/P_{r-2}(s) · Φ₂(s-r+2) + R_r(s)` on
-`σ > r`, `A_r = (r-1)(r-2)/2`. (On `σ > r` every term is its absolutely convergent series, so the identity is stated
-with the series `Phi2`; its continuation to `σ > r - 1` is the content of `phiR_natural_boundary`.) -/
+
+
 theorem phiR_reduction (hRH : RiemannHypothesis) {r : ℕ} (hr : 3 ≤ r) :
     ∃ R : ℂ → ℂ, DifferentiableOn ℂ R (halfPlane ((r : ℝ) - 3 / 2)) ∧
       (∀ a : ℝ, (r : ℝ) - 3 / 2 < a → ∀ T : ℝ, ∃ M : ℝ,
@@ -180,11 +162,8 @@ theorem phiR_reduction (hRH : RiemannHypothesis) {r : ℕ} (hr : 3 ≤ r) :
   rw [hRR s hsH hsr]
   exact PhiRProof.PhiR_eq_explicit hr2 hs
 
-/-- **FF4-15.3, the radial limit** (RH, (Z2), (Z3)): for `r ≥ 2` and `τ ≠ 0`, the continuation `PhiRc r` satisfies
-`η Φ_r(r - 1 + iτ + η) → C(r,2) μ{τ}/Γ(r - 1 + iτ)` as `η → 0+`, where `μ{τ} = Phi2Proof.pairAtom τ` is the atom
-`∑_{ρ + ρ' = 1 + iτ} m(ρ)Γ(ρ) m(ρ')Γ(ρ')` of FF4-13.1. Stated for the continuation `PhiRProof.PhiRc r` of
-`phiR_natural_boundary`'s existence clause (any continuation equal to it off a set that the ray avoids has the same
-limit). -/
+
+
 theorem phiR_radial_limit (hRH : RiemannHypothesis) (hZ2 : Z2) (hZ3 : Z3) {r : ℕ} (hr : 2 ≤ r) {τ : ℝ}
     (hτ : τ ≠ 0) :
     Tendsto (fun η : ℝ => (η : ℂ) * PhiRProof.PhiRc r ((r : ℂ) - 1 + τ * I + η)) (𝓝[>] 0)

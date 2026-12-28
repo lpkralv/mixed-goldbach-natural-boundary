@@ -1,11 +1,13 @@
-import GoldbachBoundaries.ResidueClass.MixedHeatInputs
-import GoldbachBoundaries.T0HInf.InverseMellinDerivative
-import GoldbachBoundaries.Paper2.M5.Fill.rectangleIntegral'_eq_sum_of_simplePoles_rect
-import GoldbachBoundaries.Paper2.M4b.Fill.isBigO_mul_sub_residue
+module
+
+public import GoldbachBoundaries.ResidueClass.MixedHeatInputs
+public import GoldbachBoundaries.T0HInf.InverseMellinDerivative
+public import GoldbachBoundaries.Paper2.M5.Fill.rectangleIntegral'_eq_sum_of_simplePoles_rect
+public import GoldbachBoundaries.Paper2.M4b.Fill.isBigO_mul_sub_residue
 
 /-! # The heat expansion for a general reduced residue class -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set MeasureTheory Asymptotics
 open scoped Interval

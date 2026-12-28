@@ -1,24 +1,17 @@
-import GoldbachBoundaries.Phi2.Proof.M4NonCancel
-import GoldbachBoundaries.TBoundary
-import GoldbachBoundaries.Phi2.Fill.finite_exceptional
-import GoldbachBoundaries.Phi2.Fill.exists_large_pair
+module
+
+public import GoldbachBoundaries.Phi2.Proof.M4NonCancel
+public import GoldbachBoundaries.TBoundary
+public import GoldbachBoundaries.Phi2.Fill.finite_exceptional
+public import GoldbachBoundaries.Phi2.Fill.exists_large_pair
 
 /-!
-# A4-13, M5: density, finite exceptions and the natural boundary (FF4-13.3)
-
-Plan: `PHI2-PLAN.md` §3, M5. In every interval, the sums `γ + γ'` with both ordinates large are dense (Littlewood's
-gap theorem, `ZLittlewood`, through M5's `exists_ordinate_in_interval`), and the sums with a small ordinate are
-finitely many (`finite_exceptional`). So `μ{τ} ≠ 0` on a set of `τ` accumulating at every real point
-(`exists_tau_pairAtom_ne_zero`, from FF4-13.2). With the radial limit of M3, every meromorphic extension of `H` across
-the line has poles accumulating there (paper 2's `M5.noMeromorphicExtensionAt_of_line_blowup`), and the meromorphic
-`phi2Main` does not change that (`isNaturalBoundary_of_eventuallyEq_add`).
-
 Real proofs: `exists_Ioo_subset_diff_finite`, `exists_tau_pairAtom_ne_zero`, `eventuallyEq_codiscreteWithin_of_nhdsNE`,
 `eventuallyEq_nhdsNE_of_agree_halfPlane_two'`, `isNaturalBoundary_of_eventuallyEq_add`, `Hphi2_natural_boundary`,
 `phi2_boundary`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics ComplexConjugate
 
@@ -40,8 +33,8 @@ theorem exists_Ioo_subset_diff_finite {a b : ℝ} (hab : a < b) {S : Set ℝ} (h
   obtain ⟨a', b', h, hsub⟩ := hopen.exists_Ioo_subset hne
   exact ⟨a', b', h, hsub⟩
 
-/-- **FF4-13.3, density form** (RH, (Z2), Littlewood; real proof): near every real `y` there are `τ₀ ≠ y` with
-`μ{τ₀} ≠ 0`. -/
+
+
 theorem exists_tau_pairAtom_ne_zero (hRH : RiemannHypothesis) (hZ2 : Z2) (hL : ZLittlewood) (y : ℝ) {ε : ℝ}
     (hε : 0 < ε) : ∃ τ₀ : ℝ, τ₀ ≠ y ∧ |τ₀ - y| < ε ∧ pairAtom τ₀ ≠ 0 := by
   set Y : ℝ := |y| + ε with hYdef

@@ -1,1 +1,3 @@
-import GoldbachBoundaries.ResidueClass.MixedBoundary
+module
+
+public import GoldbachBoundaries.ResidueClass.MixedBoundary

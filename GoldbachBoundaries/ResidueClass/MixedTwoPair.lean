@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.NumberTheory.Zsqrtd.GaussianInt
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.NumberTheory.Zsqrtd.GaussianInt
 
 /-! # Cancellation between two phase terms -/
 
 open Complex ComplexConjugate
+
+public section
 
 namespace GoldbachBoundaries.ResidueClass
 

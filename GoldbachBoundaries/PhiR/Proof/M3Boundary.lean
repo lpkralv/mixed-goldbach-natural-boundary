@@ -1,24 +1,18 @@
-import GoldbachBoundaries.PhiR.Proof.M2Continuation
-import GoldbachBoundaries.Phi2.Proof.M5Boundary
-import GoldbachBoundaries.PhiR.Fill.noMeromorphicExtensionAt_comp_sub_iff
-import GoldbachBoundaries.PhiR.Fill.noMeromorphicExtensionAt_iff_of_eq_add_mul
+module
+
+public import GoldbachBoundaries.PhiR.Proof.M2Continuation
+public import GoldbachBoundaries.Phi2.Proof.M5Boundary
+public import GoldbachBoundaries.PhiR.Fill.noMeromorphicExtensionAt_comp_sub_iff
+public import GoldbachBoundaries.PhiR.Fill.noMeromorphicExtensionAt_iff_of_eq_add_mul
 
 /-!
-# A4-15, M3: the natural boundary of `Φ_r` (FF4-15.2), transferred from `Φ₂`
-
-Plan: `PHIR-PLAN.md` §3, M3. Sol's §4: on `σ > r - 1`, `PhiRc r = rest + f₄ · Phi2c(· - (r-2))`, with `rest`
-meromorphic and `f₄` analytic and non-zero on the open half-plane `σ > r - 3/2`, which contains the line `σ = r - 1`.
-So a meromorphic extension of `Φ_r` across a point `z₀` of the line gives one of `Phi2c(· - (r-2))` across `z₀`
-(`(g - rest)/f₄`), i.e. of `Phi2c` across `z₀ - (r - 2)`, a point of `σ = 1`; this contradicts `phi2_boundary`.
-The converse direction (needed for the pointwise statement) is `rest + f₄ · g`.
-
 Lemmas proved in `Fill/` (abstract complex analysis, no number theory): `noMeromorphicExtensionAt_comp_sub_iff`,
 `noMeromorphicExtensionAt_iff_of_eq_add_mul`. Real proofs: `preimage_sub_halfPlane`,
 `eventuallyEq_nhdsNE_of_agree_halfPlane`, `PhiRc_eq_add_mul`, `Phi2c_natural_boundary`,
 `noMeromorphicExtensionAt_PhiR_iff`, `phiR_boundary`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 
@@ -100,10 +94,8 @@ theorem Phi2c_natural_boundary (hRH : RiemannHypothesis) (hZ2 : Z2) (hZ3 : Z3) (
   refine phi2_boundary hRH hZ2 hZ3 hL Phi2c hmero ?_
   filter_upwards [self_mem_codiscreteWithin (halfPlane 2)] with s hs using heq hs
 
-/-- **The pointwise transfer** (RH only; real proof): for every meromorphic continuation `F` of `Φ_r` to `σ > r - 1`
-and every point `z₀` of the line `σ = r - 1`, `F` has no meromorphic extension across `z₀` iff `Phi2c` has none across
-`z₀ - (r - 2)` (a point of `σ = 1`). This is FF4-15.2's "`r - 1 + iτ` is a singular point of `Φ_r` iff `1 + iτ` is one
-of `Φ₂`", for the meromorphic notion of extension, and at every `τ` (including `τ = 0`). -/
+
+
 theorem noMeromorphicExtensionAt_PhiR_iff (hRH : RiemannHypothesis) {r : ℕ} (hr : 2 ≤ r) (F : ℂ → ℂ)
     (hF : MeromorphicOn F (halfPlane ((r : ℝ) - 1)))
     (hFΦ : F =ᶠ[codiscreteWithin (halfPlane r)] PhiR r) {z₀ : ℂ} (hz₀ : z₀.re = (r : ℝ) - 1) :
@@ -128,8 +120,8 @@ theorem noMeromorphicExtensionAt_PhiR_iff (hRH : RiemannHypothesis) {r : ℕ} (h
   have := noMeromorphicExtensionAt_comp_sub_iff (H := Phi2c) (U := HH) (z₀ := z₀ - (c : ℂ)) (c := (c : ℂ))
   rwa [sub_add_cancel, hpre] at this
 
-/-- **FF4-15.2, boundary clause** (RH, (Z2), (Z3), Littlewood; real proof): every meromorphic continuation of `Φ_r`
-to `σ > r - 1` has `σ = r - 1` as a natural boundary. -/
+
+
 theorem phiR_boundary (hRH : RiemannHypothesis) (hZ2 : Z2) (hZ3 : Z3) (hL : ZLittlewood) {r : ℕ} (hr : 2 ≤ r)
     (F : ℂ → ℂ) (hF : MeromorphicOn F (halfPlane ((r : ℝ) - 1)))
     (hFΦ : F =ᶠ[codiscreteWithin (halfPlane r)] PhiR r) :

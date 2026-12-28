@@ -1,12 +1,14 @@
-import GoldbachBoundaries.ResidueClass.BinaryContinuation
-import GoldbachBoundaries.ResidueClass.MixedSeries
-import GoldbachBoundaries.ResidueClass.MixedWeights
-import GoldbachBoundaries.ResidueClass.WeightedBoundary
-import GoldbachBoundaries.PhiR.Proof.M3Boundary
+module
+
+public import GoldbachBoundaries.ResidueClass.BinaryContinuation
+public import GoldbachBoundaries.ResidueClass.MixedSeries
+public import GoldbachBoundaries.ResidueClass.MixedWeights
+public import GoldbachBoundaries.ResidueClass.WeightedBoundary
+public import GoldbachBoundaries.PhiR.Proof.M3Boundary
 
 /-! # Mixed binary Mellin decomposition -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Set MeasureTheory
 

@@ -1,12 +1,12 @@
-import GoldbachBoundaries.Paper2.M1.Assembly
+module
+
+public import GoldbachBoundaries.Paper2.M1.Assembly
 
 /-!
 # Paper 2, Milestone M2 (Theorem B of paper 2): definitions
 
-A4-12 Milestone P2-2, second proof milestone. Plan: the M2 section of `P2-PLAN.md` (beside `lean/`).
-
-M2 closes the statements of `Paper2/Statements.lean` behind Theorem B (`sec-T.tex` Sections 3.5-3.6, 3.9 and
-`prelim-T.tex` `nr:lem:Q`(iii)): `lem_Q_iii`, `lem_rigidity`, `lem_rigidity_converse`, `thm_single`,
+M2 closes the statements of `Paper2/Statements.lean` behind Theorem B (Sections 3.5-3.6, 3.9 and
+`nr:lem:Q`(iii)): `lem_Q_iii`, `lem_rigidity`, `lem_rigidity_converse`, `thm_single`,
 `thm_single_infinite`, `cor_LW`, `lem_far`, `lem_far_abs`, `prop_Lambda`, `thm_boundary`. With them
 `rem_dichotomy_i` of `Paper2/Statements.lean` is proved.
 
@@ -27,7 +27,7 @@ that a later file needs is proved in its own file, so a filler of a later lemma 
 * `LambdaSet y ε`: the set of `prop_Lambda`.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

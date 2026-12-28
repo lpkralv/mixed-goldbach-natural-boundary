@@ -1,8 +1,10 @@
-import GoldbachBoundaries.ResidueClass.MixedSymmetry
+module
+
+public import GoldbachBoundaries.ResidueClass.MixedSymmetry
 
 /-! # A twisted Landau moment detects real character weights on the high tail -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex ComplexConjugate Filter Set Topology
 

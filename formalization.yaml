@@ -1,0 +1,89 @@
+version: "v0.4"
+project:
+  name: "Natural boundaries for mixed Goldbach series with two contributing zero pairs"
+  description: >-
+    For a fixed modulus q ≥ 2, restrict the summands in a weighted Goldbach series
+    to classes 1 and b, where b is invertible. Under GRH at q, a local bound on
+    contributing pairs and the analytic estimates below, the series continues
+    meromorphically to Re s > 1 and has a natural boundary on Re s = 1.
+    The second statement treats classes 1 and 2 modulo 5.
+    Lean code and scripts use Apache-2.0. Documentation uses CC BY 4.0.
+  authors: ["Louis P. Slothouber"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Louis P. Slothouber"]
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11M06", "11P32", "30B40"]
+sources:
+  - title: "Natural boundaries for mixed Goldbach series with two contributing zero pairs"
+    authors: ["Louis P. Slothouber"]
+    id: "hexagon:2612.10550v1"
+    type: paper
+    location: "https://hexagonmath.org/2612.10550v1"
+    relationship: formalizes
+    note: "Zenodo DOI 10.5281/zenodo.25728684. The paper cites Lean release v1.0."
+  - title: "Natural boundaries and real-point limits for class-one Goldbach series"
+    authors: ["Louis P. Slothouber"]
+    id: "hexagon:2611.01114v3"
+    type: paper
+    location: "https://hexagonmath.org/2611.01114v3"
+    relationship: adapts
+    note: "The proof reuses the class-one library for character sums and contour estimates."
+status:
+  scope: >-
+    Every nonempty open interval must contain a nonempty open subinterval where
+    each nonzero sum has at most two contributing unordered pairs of distinct
+    ordinates. A pair contributes if the two orders together give nonzero weight.
+    Both statements assume this bound and fixed-modulus GRH. They take local
+    logarithmic derivative estimates for zeta and nonprincipal primitive L-functions,
+    Littlewood’s zeta gap estimate and a prime-twisted Landau limit as hypotheses.
+    Counts below concern the two Solution proofs. Challenge has two theorem stubs.
+    PrimeNumberTheoremAnd contains unfinished proofs outside the axiom dependencies
+    of these statements.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+automation:
+  methods:
+    - method: agent
+      models: ["Anthropic Claude models"]
+      framework: "Anthropic Claude Code"
+      tool_setup: "Lean development and proof review."
+    - method: agent
+      models: ["OpenAI GPT models"]
+      framework: "OpenAI Codex"
+      tool_setup: "Lean development, proof review, port to Lean 4.35 and statement comparison."
+  notes: >-
+    Louis P. Slothouber originated the investigation, chose the research direction
+    and designed the verification process. AI agents derived most of the proof,
+    wrote the Lean development and drafted the paper.
+fidelity:
+  divergences: >-
+    The statements assert existence of a continuation. The proofs supply the
+    paper’s specific continuation, with pointwise agreement on Re s > 2.
+    A local meromorphic extension need only agree off a discrete set in the
+    overlap. The general statement takes a prime in class b as an input.
+    Intermediate results are outside the comparison.
+review:
+  status: agent-reviewed
+  reviewers: ["OpenAI Codex agents", "Anthropic Claude agents"]
+  notes: >-
+    AI agents reviewed the underlying proof. The Lean 4.35 port and the comparison
+    statements received separate review by Codex agents.
+alignment:
+  namespace: MixedGoldbach
+  statements:
+    - source: "Theorem 1.1, mixed Goldbach boundary"
+      lean: MixedGoldbach.mixedGoldbach_natural_boundary
+      module: Solution
+      status: proved
+      note: >-
+        For q ≥ 2, a unit b and a prime p in class b, assume the stated estimates
+        with twist p, GRH at q and the local two-pair bound for 1 and b.
+        The continuation agrees with the original series on Re s > 2, is meromorphic
+        on Re s > 1 and admits no meromorphic extension across any point of Re s = 1.
+    - source: "Specialization to classes 1 and 2 modulo 5"
+      lean: MixedGoldbach.one_two_mod_five_Goldbach_boundary
+      module: Solution
+      status: proved
+      note: "The same conditional conclusion at q = 5, b = 2 and p = 2."

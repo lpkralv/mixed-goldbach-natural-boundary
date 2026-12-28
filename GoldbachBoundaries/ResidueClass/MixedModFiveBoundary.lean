@@ -1,18 +1,26 @@
-import GoldbachBoundaries.ResidueClass.MixedModFive
-import GoldbachBoundaries.ResidueClass.MixedMoment
-import GoldbachBoundaries.ResidueClass.MixedRemainder
-import GoldbachBoundaries.ResidueClass.BoundaryDensity
-import Batteries.Tactic.OpenPrivate
+module
+
+public import GoldbachBoundaries.ResidueClass.MixedModFive
+public import GoldbachBoundaries.ResidueClass.MixedMoment
+public import GoldbachBoundaries.ResidueClass.MixedRemainder
+public import GoldbachBoundaries.ResidueClass.BoundaryDensity
+public import Batteries.Tactic.OpenPrivate
+import all GoldbachBoundaries.ResidueClass.BoundaryDensity
 
 /-! # The modulo-five Goldbach boundary with up to two contributing pairs -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex ComplexConjugate Filter Set
 
 namespace GoldbachBoundaries.ResidueClass
 
-open private finite_low_sums zeta_ordinate_mem from GoldbachBoundaries.ResidueClass.BoundaryDensity
+open private finite_low_sums from GoldbachBoundaries.ResidueClass.BoundaryDensity
+
+private theorem zeta_ordinate_mem {q : ℕ} [NeZero q] (hGRH : GRH q) {ρ : ℂ} (hρ : ρ ∈ NontrivialZeros) :
+    ρ.im ∈ Ordinates q := by
+  apply mem_Ordinates_of_zetaZero hρ
+  exact hGRH 1 ρ ((primitiveZeros_one (q := q)).symm ▸ hρ)
 
 /-- The pair count is a bound on nonzero unordered contributions, locally in an
 arbitrary real interval. Excluding diagonals here is harmless for the proof,

@@ -1,12 +1,9 @@
-import GoldbachBoundaries.Paper2.M4b.Skeleton
+module
+
+public import GoldbachBoundaries.Paper2.M4b.Skeleton
 
 /-!
 # Paper 2, Milestone M5 (Theorems G and F): definitions and small facts
-
-A4-12 Milestone P2-2, M5. Plan: `P2-PLAN.md`, section 9. M5 closes `cl:lem:Qleft` (`lem_Qleft`), Theorem G
-(`cl:thm:Tk`: `thm_Tk`, `thm_Tk_poles`) and Theorem F (`cl:thm:filter`: `thm_filter_i` to `thm_filter_iv`), and with
-them `intro_thm_F`. It imports the M4b skeleton (and through it M1-M4a and paper 1). Nothing imports
-`Paper2/Statements.lean`.
 
 Everything in this file has a real proof.
 
@@ -39,7 +36,7 @@ and a concrete `H_k`, with every property the next step uses ((i)-(iv) of the th
 * `H0f = (z - 1)(w - 1)` (a copy of `Statements.lean`'s `H0`, which this tree cannot import).
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory Asymptotics
 

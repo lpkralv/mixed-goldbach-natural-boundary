@@ -1,16 +1,13 @@
-import GoldbachBoundaries.Phi2.Proof.M3Base
-import GoldbachBoundaries.Phi2.Fill.norm_zeroSum_le
-import GoldbachBoundaries.Phi2.Fill.integral_zeroSum_sq
-import GoldbachBoundaries.Phi2.Fill.RrL_eq_cauchyT_add_Kc
-import GoldbachBoundaries.Phi2.Fill.norm_Kc_le
-import GoldbachBoundaries.Phi2.Fill.tendsto_eta_cauchyT
+module
+
+public import GoldbachBoundaries.Phi2.Proof.M3Base
+public import GoldbachBoundaries.Phi2.Fill.norm_zeroSum_le
+public import GoldbachBoundaries.Phi2.Fill.integral_zeroSum_sq
+public import GoldbachBoundaries.Phi2.Fill.RrL_eq_cauchyT_add_Kc
+public import GoldbachBoundaries.Phi2.Fill.norm_Kc_le
+public import GoldbachBoundaries.Phi2.Fill.tendsto_eta_cauchyT
 
 /-!
-# A4-13, M3: the Cauchy transform and the radial limit (FF4-13.1)
-
-Plan: `PHI2-PLAN.md` §3, M3. Under RH, (Z2), (Z3): for every real `τ`,
-`η · H(1 + iτ + η) → μ{τ}/Γ(1 + iτ)` as `η ↓ 0` (`tendsto_eta_Hphi2`), where `H = Hphi2` and `μ{τ} = pairAtom τ`.
-
 Route (Sol's §1, with the remainder of M2):
 * `hL = -Z + R` with `Z = zeroSum`, `|Z(t)| ≤ S t^{-1/2}`, `|R(t)| ≤ C t^{-2/5}`, so
   `hL² - Z² = R² - 2ZR = O(t^{-9/10})` on `(0, 1]` and `Kc` is bounded on `Re s ≥ 1` (`norm_Kc_le`);
@@ -24,7 +21,7 @@ At `τ = 0` the limit for `H` is `μ{0}/Γ(1)`; the `-2 log(2π)` of Sol's `C(0)
 The boundary argument never uses `τ = 0`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 
@@ -36,10 +33,8 @@ open GoldbachBoundaries GoldbachBoundaries.Paper2
 
 One file per lemma, same name and statement, proved at the end of its file and imported above: `norm_zeroSum_le`, `integral_zeroSum_sq`, `RrL_eq_cauchyT_add_Kc`, `norm_Kc_le`, `tendsto_eta_cauchyT`. -/
 
-/-- **The radial limit of `H`** (RH, (Z2), (Z3); FF4-13.1 for `H`): `η · H(1 + iτ + η) → μ{τ}/Γ(1 + iτ)`.
-`H = (E₂ - 2e₁(· - 1) + R)/Γ` with `R = cauchyT + Kc` on `σ > 1`; the entire parts and `Kc` (bounded) vanish after
-multiplying by `η`, and `1/Γ` is continuous. Uses: `differentiable_e1L_E2L`, `RrL_eq_cauchyT_add_Kc`, `norm_Kc_le`,
-`tendsto_eta_cauchyT`, `differentiable_one_div_Gamma`. Real proof. -/
+
+
 theorem tendsto_eta_Hphi2 (hRH : RiemannHypothesis) (hZ2 : Z2) (hZ3 : Z3) (τ : ℝ) :
     Tendsto (fun η : ℝ => (η : ℂ) * Hphi2 (1 + τ * I + η)) (𝓝[>] 0)
       (𝓝 (pairAtom τ / Gamma (1 + τ * I))) := by

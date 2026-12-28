@@ -1,14 +1,14 @@
-import GoldbachBoundaries.PhiR.Fill.BCommon
+module
+
+public import GoldbachBoundaries.PhiR.Fill.BCommon
 
 /-!
-# Filler B: `riemannZeta_ne_zero_of_re_eq_zero` (A4-15, M5)
-
 `ζ(iτ) ≠ 0` for real `τ ≠ 0`, no RH. The proof is `fillB_zeta_ne_zero_imI` in `BCommon.lean` (Mathlib's functional
 equation `riemannZeta_one_sub` at `s = 1 - iτ`), kept there because `analyticAt_phiRRest_line` and
 `tendsto_eta_Phi2c` use it too.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

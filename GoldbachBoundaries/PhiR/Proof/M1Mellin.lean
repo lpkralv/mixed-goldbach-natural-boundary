@@ -1,26 +1,20 @@
-import GoldbachBoundaries.PhiR.Proof.Defs
-import GoldbachBoundaries.Phi2.Proof.M1Continuation
-import GoldbachBoundaries.PhiR.Fill.mellin_FL_pow
-import GoldbachBoundaries.PhiR.Fill.QR_eq_sum
-import GoldbachBoundaries.PhiR.Fill.norm_QR_le
-import GoldbachBoundaries.PhiR.Fill.differentiable_ER
-import GoldbachBoundaries.PhiR.Fill.Gamma_mul_PhiR_split
+module
+
+public import GoldbachBoundaries.PhiR.Proof.Defs
+public import GoldbachBoundaries.Phi2.Proof.M1Continuation
+public import GoldbachBoundaries.PhiR.Fill.mellin_FL_pow
+public import GoldbachBoundaries.PhiR.Fill.QR_eq_sum
+public import GoldbachBoundaries.PhiR.Fill.norm_QR_le
+public import GoldbachBoundaries.PhiR.Fill.differentiable_ER
+public import GoldbachBoundaries.PhiR.Fill.Gamma_mul_PhiR_split
 
 /-!
-# A4-15, M1: the Mellin identity for `Φ_r` (Sol's eq. (10)–(12))
-
-Plan: `PHIR-PLAN.md` §3, M1. For `r ≥ 2` and `σ > r` (no RH),
-`Γ(s)Φ_r(s) = C(r,2) Γ(s-r+2)Φ₂(s-r+2) + B_r Γ(s-r+1)ψ(s-r+1) + A_r/(s-r) + K_r(s)`
-(`Gamma_mul_PhiR_split`), hence `Φ_r = PhiRc r` on `σ > r` (`PhiR_eq_PhiRc`). Under RH, `K_r` is holomorphic on
-`σ > r - 3/2` (`differentiableOn_KR`), because `Q_r(t) = ∑_{k ≥ 3} C(r,k) t^{-(r-k)} hL(t)^k` and
-`|hL(t)| ≤ C t^{-b}` for every `b ∈ (1/2, 1)` (`Phi2Proof.norm_hL_le`).
-
 RH enters only through `norm_QR_le` (via `norm_hL_le`). Lemmas proved in `Fill/`: `mellin_FL_pow`, `QR_eq_sum`, `norm_QR_le`,
 `differentiable_ER`, `Gamma_mul_PhiR_split`. Real proofs: `differentiableOn_JR`, `differentiableOn_KR`,
 `PhiR_eq_PhiRc`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

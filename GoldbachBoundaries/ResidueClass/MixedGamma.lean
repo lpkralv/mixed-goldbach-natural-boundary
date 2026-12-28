@@ -1,13 +1,20 @@
-import GoldbachBoundaries.Phi2.Fill.norm_bKer_le
-import GoldbachBoundaries.Phi2.Fill.bKer_cone
+module
+public import Batteries.Tactic.OpenPrivate
+import all GoldbachBoundaries.Phi2.Fill.bKer_cone
+
+public import GoldbachBoundaries.Phi2.Fill.norm_bKer_le
+public import GoldbachBoundaries.Phi2.Fill.bKer_cone
 
 /-! # Gamma modulus comparison for opposite-sign pairs -/
 
 open Complex Filter Topology Set ComplexConjugate
 
+public section
+
 namespace GoldbachBoundaries.ResidueClass
 
 open Phi2Proof
+open private cone_factors sum_c_div_sq_le factor_eq arg_prod_range GammaSeq_ratio re_half_add re_half_sub from GoldbachBoundaries.Phi2.Fill.bKer_cone
 
 /-- Swapping the two positive heights in the modulus formula replaces the
 frequency by its negative. -/

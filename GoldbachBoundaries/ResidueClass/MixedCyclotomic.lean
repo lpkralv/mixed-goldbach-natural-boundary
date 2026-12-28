@@ -1,10 +1,12 @@
-import GoldbachBoundaries.ResidueClass.MixedWeights
-import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
-import Mathlib.NumberTheory.NumberField.Norm
+module
+
+public import GoldbachBoundaries.ResidueClass.MixedWeights
+public import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
+public import Mathlib.NumberTheory.NumberField.Norm
 
 /-! # Cyclotomic norm bounds for mixed character coefficients -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex ComplexConjugate
 

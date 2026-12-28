@@ -1,15 +1,15 @@
-import GoldbachBoundaries.Defs
-import GoldbachBoundaries.ZetaRealNonvanishing
-import GoldbachBoundaries.SigmaFinite
-import GoldbachBoundaries.SigmaMeromorphic
-import GoldbachBoundaries.TIdentity.Assembly
-import GoldbachBoundaries.Density
-import GoldbachBoundaries.TBoundary
-import GoldbachBoundaries.ThmA.Skeleton
+module
+
+public import GoldbachBoundaries.Defs
+public import GoldbachBoundaries.ZetaRealNonvanishing
+public import GoldbachBoundaries.SigmaFinite
+public import GoldbachBoundaries.SigmaMeromorphic
+public import GoldbachBoundaries.TIdentity.Assembly
+public import GoldbachBoundaries.Density
+public import GoldbachBoundaries.TBoundary
+public import GoldbachBoundaries.ThmA.Skeleton
 
 /-!
-# Statements of paper 1 (A4-12 Milestone 1(a))
-
 Each main result of the paper is stated here as a Lean `theorem`, under the
 paper's statement quoted verbatim (LaTeX source, with its label). `RiemannHypothesis` (Mathlib's
 `def`) is an explicit premise wherever the paper assumes RH. There are no `axiom`s. The statements were signed off
@@ -28,11 +28,9 @@ Reading guide for the reviewer:
   `thm:G-boundary` and its strong form `thm_A_no_extension`, `rem:every-path`), plus `lem:slant`,
   `cor:domain` and the path-concatenation lemma. `thm_A` is assembled from the parts by a real
   (one-line) proof.
-
-`STATEMENTS-REVIEW.md` (one level above `lean/`) lists every difference from the paper.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric
 

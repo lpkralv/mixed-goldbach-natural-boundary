@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Algebra.Order.Floor.Ring
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Algebra.Order.Floor.Ring
 
 /-! # Rigidity from vanishing mixed coefficients in an interval -/
 
 open Complex ComplexConjugate Set
+
+public section
 
 namespace GoldbachBoundaries.ResidueClass
 

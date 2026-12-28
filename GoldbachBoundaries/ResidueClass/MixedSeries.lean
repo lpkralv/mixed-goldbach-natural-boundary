@@ -1,8 +1,10 @@
-import GoldbachBoundaries.ResidueClass.Smoothed
+module
+
+public import GoldbachBoundaries.ResidueClass.Smoothed
 
 /-! # Mixed residue-class Goldbach series and Mellin transforms -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Set MeasureTheory
 

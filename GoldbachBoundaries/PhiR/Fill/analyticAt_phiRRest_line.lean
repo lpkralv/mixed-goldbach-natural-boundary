@@ -1,15 +1,15 @@
-import GoldbachBoundaries.PhiR.Fill.BCommon
+module
+
+public import GoldbachBoundaries.PhiR.Fill.BCommon
 
 /-!
-# Filler B: `analyticAt_phiRRest_line` (A4-15, M5)
-
 `phiRRest r s = (B Γ(s-r+1) ψ(s-r+1) + A/(s-r) + K(s)) Γ(s)⁻¹` at `s₀ = r - 1 + iτ`, `τ ≠ 0`: `s₀ - r + 1 = iτ` is
 off the real axis, so `Γ` is analytic there (`fillB_analyticAt_Gamma_of_im_ne_zero`); `ψ` is analytic at `iτ`
 (`iτ ≠ 1`, `ζ(iτ) ≠ 0`); `s₀ - r = -1 + iτ ≠ 0`; `K_r` is holomorphic on `σ > r - 3/2 ∋ s₀` (`differentiableOn_KR`,
 RH); `1/Γ` is entire.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

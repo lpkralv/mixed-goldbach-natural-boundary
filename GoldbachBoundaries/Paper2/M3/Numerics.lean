@@ -1,6 +1,8 @@
-import GoldbachBoundaries.Paper2.M3.Zeros
-import GoldbachBoundaries.Paper2.M3.Fill.eulerMascheroni_bounds
-import GoldbachBoundaries.Paper2.M3.Fill.log_pi_bounds
+module
+
+public import GoldbachBoundaries.Paper2.M3.Zeros
+public import GoldbachBoundaries.Paper2.M3.Fill.eulerMascheroni_bounds
+public import GoldbachBoundaries.Paper2.M3.Fill.log_pi_bounds
 
 /-!
 # M3: the constant `16πeC₀²` of `nr:lem:A`
@@ -8,7 +10,7 @@ import GoldbachBoundaries.Paper2.M3.Fill.log_pi_bounds
 `C₀ = 1 + γ_E/2 - log(4π)/2 = 0.0230957…` and `16πeC₀² = 0.0728831…` (mpmath, 30 digits). The statement asks for
 `0.0728 < 16πeC₀² < 0.0729`; the upper margin is `1.7·10⁻⁵`, which needs `C₀` to about `3·10⁻⁶`.
 
-Checked with mpmath: with `γ_E ∈ [0.577215, 0.577216]`, `log 2 ∈ (0.6931471803, 0.6931471808)`
+The numerical inputs are with `γ_E ∈ [0.577215, 0.577216]`, `log 2 ∈ (0.6931471803, 0.6931471808)`
 (Mathlib's `Real.log_two_gt_d9`, `log_two_lt_d9`) and `log π ∈ (1.144726, 1.144735)` (true value `1.1447298858…`),
 `C₀ ∈ (0.0230928, 0.0230978) ⊂ (0.02309, 0.023098)`; and with `π ∈ (3.141592, 3.141593)`, `e ∈ (2.7182818283,
 2.7182818286)` (Mathlib's `d6`, `d9` bounds), `C₀ ∈ (0.02309, 0.023098)` gives `16πeC₀² ∈ (0.072847, 0.072898)`.
@@ -19,7 +21,7 @@ imports LeanCert's `interval_decide` (whose certificate checks may use `native_d
 filler copies its argument instead (it needs only Mathlib's `log 2` bounds).
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric ComplexConjugate MeasureTheory
 

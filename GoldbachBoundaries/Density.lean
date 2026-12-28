@@ -1,10 +1,10 @@
-import GoldbachBoundaries.Defs
-import PrimeNumberTheoremAnd.Consequences
-import PrimeNumberTheoremAnd.Mathlib.NumberTheory.LSeries.RiemannZetaHadamard
+module
+
+public import GoldbachBoundaries.Defs
+public import PrimeNumberTheoremAnd.Consequences
+public import PrimeNumberTheoremAnd.Mathlib.NumberTheory.LSeries.RiemannZetaHadamard
 
 /-!
-# `lem:density`: the points `ρ/n` are dense on the imaginary axis (A4-12 Milestone 4)
-
 For every real `y` and every `ε > 0` there are infinitely many pairs `(n, ρ)`, `n` prime and `ρ`
 a non-trivial zero of `ζ`, with `|ρ/n - iy| < ε`. No RH.
 
@@ -23,7 +23,7 @@ Route.
    and let `p` run over large primes. In both cases `p` is unbounded, so the set is infinite.
 -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex Filter Topology Set Metric
 
@@ -93,7 +93,7 @@ lemma riemannXi_eq_zero_of_divisor_ne_zero {z : ℂ}
 lemma norm_weierstrassFactor_one_le (u : ℂ) :
     ‖weierstrassFactor 1 u‖ ≤ Real.exp (2 * ‖u‖) := by
   have hpl : partialLogSum 1 u = u := by
-    simp [partialLogSum, logTaylor, Finset.sum_range_succ]
+    simp [partialLogSum_eq_sum]
   rw [weierstrassFactor_def, hpl, norm_mul, Complex.norm_exp]
   have h1 : ‖1 - u‖ ≤ Real.exp ‖u‖ := by
     calc ‖1 - u‖ ≤ ‖(1 : ℂ)‖ + ‖u‖ := norm_sub_le _ _

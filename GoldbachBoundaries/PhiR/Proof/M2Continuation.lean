@@ -1,21 +1,16 @@
-import GoldbachBoundaries.PhiR.Proof.M1Mellin
-import GoldbachBoundaries.PhiR.Fill.analyticOnNhd_PhiRc
-import GoldbachBoundaries.PhiR.Fill.hasResidue_PhiRc
+module
+
+public import GoldbachBoundaries.PhiR.Proof.M1Mellin
+public import GoldbachBoundaries.PhiR.Fill.analyticOnNhd_PhiRc
+public import GoldbachBoundaries.PhiR.Fill.hasResidue_PhiRc
 
 /-!
-# A4-15, M2: the continuation of `Φ_r` to `σ > r - 1`, its poles and residues
-
-Plan: `PHIR-PLAN.md` §3, M2. Under RH, `PhiRc r = f₄ · Phi2c(· - r + 2) + rest` is meromorphic on `σ > r - 1`
-(FF4-15.2, first sentence of the proof): `f₄ = C(r,2)Γ(s-r+2)/Γ(s)` is holomorphic and non-zero on `σ > r - 2`, `rest`
-is meromorphic on `σ > r - 3/2`, and `Phi2c(· - r + 2)` is meromorphic on `σ > r - 1` (`Phi2Proof.phi2_continuation`).
-Its poles there are `r` (residue `1/(r-1)!`) and `r - 1 + ρ` (residue `-r m(ρ) Γ(ρ)/Γ(ρ + r - 1)`), all simple.
-
 Lemmas proved in `Fill/`: `analyticOnNhd_PhiRc`, `hasResidue_PhiRc`. Real proofs: `meromorphicAt_Gamma`, `analyticAt_phiRCoef`,
 `phiRCoef_ne_zero`, `meromorphicOn_phiRRest`, `meromorphicOn_PhiRc`, `phiRPoles_subset_halfPlane`,
 `phiR_continuation`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

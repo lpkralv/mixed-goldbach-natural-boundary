@@ -1,10 +1,12 @@
-import GoldbachBoundaries.ResidueClass.MixedGamma
-import GoldbachBoundaries.ResidueClass.MixedHeight
-import GoldbachBoundaries.ResidueClass.MixedTwoPair
+module
+
+public import GoldbachBoundaries.ResidueClass.MixedGamma
+public import GoldbachBoundaries.ResidueClass.MixedHeight
+public import GoldbachBoundaries.ResidueClass.MixedTwoPair
 
 /-! # Two high Gaussian-integer contributions at a shared boundary frequency -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex ComplexConjugate
 open GoldbachBoundaries.Phi2Proof (bKer)

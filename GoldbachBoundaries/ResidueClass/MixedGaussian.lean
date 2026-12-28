@@ -1,9 +1,11 @@
-import GoldbachBoundaries.ResidueClass.MixedWeights
-import Mathlib.NumberTheory.Zsqrtd.GaussianInt
+module
+
+public import GoldbachBoundaries.ResidueClass.MixedWeights
+public import Mathlib.NumberTheory.Zsqrtd.GaussianInt
 
 /-! # Gaussian integrality of the mixed character coefficients modulo five -/
 
-noncomputable section
+@[expose] public noncomputable section
 
 open Complex
 

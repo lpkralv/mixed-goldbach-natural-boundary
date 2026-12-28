@@ -1,15 +1,15 @@
-import GoldbachBoundaries.PhiR.Fill.BCommon
-import GoldbachBoundaries.Phi2.Proof.M3Radial
+module
+
+public import GoldbachBoundaries.PhiR.Fill.BCommon
+public import GoldbachBoundaries.Phi2.Proof.M3Radial
 
 /-!
-# Filler B: `tendsto_eta_Phi2c` (A4-15, M5)
-
 `Phi2c = phi2Main + Hphi2`. `η Hphi2(1 + iτ + η) → μ{τ}/Γ(1 + iτ)` is `Phi2Proof.tendsto_eta_Hphi2`. For `τ ≠ 0`,
 `phi2Main(s) = 2ψ(s-1)/(s-1) - 1/(Γ(s)(s-2))` is analytic at `1 + iτ`: `ψ` is analytic at `iτ` (`iτ ≠ 1`,
 `ζ(iτ) ≠ 0` by `fillB_zeta_ne_zero_imI`), `iτ ≠ 0`, `1 + iτ ≠ 2`, `1/Γ` entire. So `η phi2Main(1 + iτ + η) → 0`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 

@@ -1,8 +1,8 @@
-import GoldbachBoundaries.Defs
+module
+
+public import GoldbachBoundaries.Defs
 
 /-!
-# API for `HasResidue` (A4-12 Milestone 2, part G3)
-
 General facts about `HasResidue f a c := Tendsto (fun s => (s - a) * f s) (𝓝[≠] a) (𝓝 c)`
 (`Defs.lean`): uniqueness, linearity, congruence on punctured neighbourhoods, invariance under
 adding a function bounded (or convergent) near `a`, change of variable `z ↦ k z` and `z ↦ z - b`,
@@ -13,7 +13,7 @@ is non-zero).
 Every statement looks only at punctured neighbourhoods, so values at the pole (junk) never matter.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Asymptotics
 

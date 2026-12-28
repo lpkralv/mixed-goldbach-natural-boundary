@@ -1,22 +1,15 @@
-import GoldbachBoundaries.PhiR.Proof.M2Continuation
-import GoldbachBoundaries.PhiR.Fill.PhiR_eq_explicit
-import GoldbachBoundaries.PhiR.Fill.exists_RR
-import GoldbachBoundaries.PhiR.Fill.RR_bounded_halfStrip
+module
+
+public import GoldbachBoundaries.PhiR.Proof.M2Continuation
+public import GoldbachBoundaries.PhiR.Fill.PhiR_eq_explicit
+public import GoldbachBoundaries.PhiR.Fill.exists_RR
+public import GoldbachBoundaries.PhiR.Fill.RR_bounded_halfStrip
 
 /-!
-# A4-15, M4: the reduction identity FF4-15.1 in its classical form
-
-Plan: `PHIR-PLAN.md` §3, M4. From `Gamma_mul_PhiR_split` and `Γ(s - j) P_j(s) = Γ(s)`:
-for `r ≥ 2` and `σ > r` (no RH),
-`Φ_r(s) = A_r/(r-1)! · ζ(s-r+1) + r(r-2)/P_{r-1}(s) · (ζ'/ζ)(s-r+1) + C(r,2)/P_{r-2}(s) · Φ₂(s-r+2) + R_r(s)`,
-`R_r = RRraw r` (Sol's eq. (13)). Under RH `R_r` has a holomorphic version on `σ > r - 3/2` (the singularity at
-`s = r` is removable: the residues `A_r/(r-1)!` of the two terms cancel), bounded on every half-strip
-`σ ≥ a > r - 3/2`, `T ≤ t ≤ T + 1`.
-
 Lemmas proved in `Fill/`: `PhiR_eq_explicit`, `exists_RR`, `RR_bounded_halfStrip`. Real proof: `Gamma_sub_mul_polyP`.
 -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 
@@ -45,11 +38,8 @@ theorem Gamma_sub_mul_polyP (j : ℕ) {s : ℂ} (hs : (j : ℝ) < s.re) : Gamma 
         = Gamma (s - (j : ℂ)) * polyP j s := by rw [hΓ]; ring
       _ = Gamma s := ih hs'
 
-/-- **FF4-15.1, the identity on `σ > r`** (no RH): the classical form of `Gamma_mul_PhiR_split`.
-Proof: divide `Gamma_mul_PhiR_split` by `Γ(s)`; `Γ(s-r+2)/Γ(s) = 1/P_{r-2}(s)` and `Γ(s-r+1)/Γ(s) = 1/P_{r-1}(s)`
-(`Gamma_sub_mul_polyP` with `j = r - 2, r - 1`, `Nat.cast_sub`); `B_r ψ = r(r-2) ζ'/ζ` (`negLogDerivZeta`);
-`C(r,2) = cC r` (`Nat.cast_choose_two`); and `A_r/(Γ(s)(s-r)) = A_r ζ(s-r+1)/(r-1)! + (the A_r-part of RRraw)` by the
-definition of `RRraw`. `ring`/`field_simp` with `Γ(s) ≠ 0`, `P_j(s) ≠ 0`. Size 60–120. -/
+
+
 theorem PhiR_eq_explicit {r : ℕ} (hr : 2 ≤ r) {s : ℂ} (hs : (r : ℝ) < s.re) :
     PhiR r s = ((r : ℂ) - 1) * ((r : ℂ) - 2) / 2 / ((r - 1).factorial : ℂ) * riemannZeta (s - r + 1) +
       (r : ℂ) * ((r : ℂ) - 2) / polyP (r - 1) s *
@@ -68,13 +58,8 @@ theorem exists_RR (hRH : RiemannHypothesis) {r : ℕ} (hr : 2 ≤ r) :
       ∀ s ∈ halfPlane ((r : ℝ) - 3 / 2), s ≠ (r : ℂ) → R s = RRraw r s :=
   FillC.exists_RR' hRH hr
 
-/-- **Half-strip bounds for the remainder** (FF4-15.1's last clause; no further RH use). For `a > r - 3/2` and real `T`,
-`R` is bounded on `{σ ≥ a, T ≤ t ≤ T + 1}` (the bound may depend on `a`, `T`, `r`).
-Proof (Sol §3.2): fix `b = r + 2`. On `a ≤ σ ≤ b` the closed rectangle is compact and inside `σ > r - 3/2`, where `R`
-is continuous (`IsCompact.exists_bound_of_continuousOn`). On `σ ≥ b`, `R s = RRraw r s` (`s ≠ r`) and by
-`PhiR_eq_explicit` it is `Φ_r` minus three terms, each bounded by its value at `σ = b`: `|Φ_r(s)| ≤ ∑ |terms at b|`
-(`mellin_FL_pow`'s summability), `|ζ(s-r+1)| ≤ ζ(3)`, `|ζ'/ζ(s-r+1)| ≤ ∑ Λ(n) n^{-3}`, `|Φ₂(s-r+2)| ≤ ∑ at 4`, and
-`|1/P_j(s)| ≤ 1` (each factor has `|s - l| ≥ σ - l ≥ 1`). Size 100–200. -/
+
+
 theorem RR_bounded_halfStrip {r : ℕ} (hr : 2 ≤ r) {R : ℂ → ℂ}
     (hR : DifferentiableOn ℂ R (halfPlane ((r : ℝ) - 3 / 2)))
     (hRR : ∀ s ∈ halfPlane ((r : ℝ) - 3 / 2), s ≠ (r : ℂ) → R s = RRraw r s) {a : ℝ}

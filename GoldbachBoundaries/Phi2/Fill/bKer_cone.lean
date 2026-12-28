@@ -1,4 +1,6 @@
-import GoldbachBoundaries.Phi2.Proof.M3Radial
+module
+
+public import GoldbachBoundaries.Phi2.Proof.M3Radial
 
 /-! Filler D: `bKer_cone` (`M4NonCancel.lean`), by Euler's limit `Complex.GammaSeq_tendsto_Gamma`. The `n^z n!`
 factors cancel in `b_τ(u)/b_τ(u₀)` (the arguments sum to `1 + iτ` on both sides), leaving
@@ -8,7 +10,7 @@ factors cancel in `b_τ(u)/b_τ(u₀)` (the arguments sum to `1 + iτ` on both s
 `u₀ ≥ max 1 (64Y²)` and `u ≤ u₀ + √u₀`. The cone `‖w‖ ≤ 2 Re w` is closed, so the limit lies in it. No digamma, no
 continuous argument. -/
 
-noncomputable section
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics ComplexConjugate
 
@@ -71,7 +73,7 @@ private lemma arg_quot_le {P₀ P₁ q : ℝ} (hP₀ : 0 < P₀) (hP : P₀ ≤ 
   exact mul_le_mul_of_nonneg_left h2 h1
 
 /-- Arguments add along a product of factors with arguments in `[0, π]` whose partial sums stay `≤ π`. -/
-lemma arg_prod_range {f : ℕ → ℂ} (hf : ∀ j, f j ≠ 0) (h0 : ∀ j, 0 ≤ arg (f j)) :
+private lemma arg_prod_range {f : ℕ → ℂ} (hf : ∀ j, f j ≠ 0) (h0 : ∀ j, 0 ≤ arg (f j)) :
     ∀ N : ℕ, ∑ j ∈ Finset.range N, arg (f j) ≤ Real.pi →
       (∏ j ∈ Finset.range N, f j) ≠ 0 ∧ arg (∏ j ∈ Finset.range N, f j) = ∑ j ∈ Finset.range N, arg (f j) := by
   intro N
@@ -88,7 +90,7 @@ lemma arg_prod_range {f : ℕ → ℂ} (hf : ∀ j, f j ≠ 0) (h0 : ∀ j, 0 �
     rw [Complex.arg_mul hne (hf n) ⟨by rw [harg]; linarith [Real.pi_pos, h0 n], by rw [harg]; linarith⟩, harg]
 
 /-- Telescoping: `∑_{j<N} c_j/(c_j² + s)² ≤ 2/s - 2/(N² + s)` with `c_j = j + 1/2`, `s > 0`. -/
-lemma sum_c_div_sq_le {s : ℝ} (hs : 0 < s) (N : ℕ) :
+private lemma sum_c_div_sq_le {s : ℝ} (hs : 0 < s) (N : ℕ) :
     ∑ j ∈ Finset.range N, ((j : ℝ) + 1 / 2) / (((j : ℝ) + 1 / 2) ^ 2 + s) ^ 2 ≤
       2 / s - 2 / ((N : ℝ) ^ 2 + s) := by
   induction N with
@@ -126,7 +128,7 @@ private lemma prod_add_ne_zero {s : ℂ} (hs : 0 < s.re) (n : ℕ) : ∏ j ∈ F
   Finset.prod_ne_zero_iff.mpr fun j _ => add_nat_ne_zero_of_re_pos hs j
 
 /-- The `n^z n!` factors of Euler's sequence cancel in the ratio. -/
-lemma GammaSeq_ratio {a b a0 b0 : ℂ} (hab : a + b = a0 + b0) (ha : 0 < a.re) (hb : 0 < b.re)
+private lemma GammaSeq_ratio {a b a0 b0 : ℂ} (hab : a + b = a0 + b0) (ha : 0 < a.re) (hb : 0 < b.re)
     (ha0 : 0 < a0.re) (hb0 : 0 < b0.re) {n : ℕ} (hn : n ≠ 0) :
     GammaSeq a n * GammaSeq b n / (GammaSeq a0 n * GammaSeq b0 n) =
       ∏ j ∈ Finset.range (n + 1), ((a0 + j) * (b0 + j)) / ((a + j) * (b + j)) := by
@@ -148,13 +150,13 @@ lemma GammaSeq_ratio {a b a0 b0 : ℂ} (hab : a + b = a0 + b0) (ha : 0 < a.re) (
   exact div_self hpow0
 
 /-- `(1/2 + i(x+τ) + j)(1/2 - ix + j) = (c² + x(x+τ)) + i cτ`, `c = j + 1/2`. -/
-lemma factor_eq (τ x : ℝ) (j : ℕ) :
+private lemma factor_eq (τ x : ℝ) (j : ℕ) :
     ((1 / 2 + ((x + τ : ℝ) : ℂ) * I) + j) * ((1 / 2 - (x : ℂ) * I) + j) =
       ((((j : ℝ) + 1 / 2) ^ 2 + x * (x + τ) : ℝ) : ℂ) + ((((j : ℝ) + 1 / 2) * τ : ℝ) : ℂ) * I := by
   apply Complex.ext <;> simp [pow_two] <;> ring
 
 /-- The phase bound for the finite products. -/
-lemma cone_factors {τ u₀ u : ℝ} (hτ : 0 < τ) (hu₀ : 0 < u₀) (h : u₀ ≤ u) (j : ℕ) :
+private lemma cone_factors {τ u₀ u : ℝ} (hτ : 0 < τ) (hu₀ : 0 < u₀) (h : u₀ ≤ u) (j : ℕ) :
     let F := ((1 / 2 + ((u₀ + τ : ℝ) : ℂ) * I) + j) * ((1 / 2 - (u₀ : ℂ) * I) + j) /
       (((1 / 2 + ((u + τ : ℝ) : ℂ) * I) + j) * ((1 / 2 - (u : ℂ) * I) + j))
     F ≠ 0 ∧ 0 ≤ arg F ∧ arg F ≤ τ * (u * (u + τ) - u₀ * (u₀ + τ)) *

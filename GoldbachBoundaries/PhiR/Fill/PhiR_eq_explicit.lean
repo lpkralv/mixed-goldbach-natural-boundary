@@ -1,8 +1,10 @@
-import GoldbachBoundaries.PhiR.Proof.M1Mellin
+module
 
-/-! Filler C: `PhiR_eq_explicit` (M4). FF4-15.1 on `σ > r`, from `Gamma_mul_PhiR_split` divided by `Γ(s)`. -/
+public import GoldbachBoundaries.PhiR.Proof.M1Mellin
 
-noncomputable section
+
+
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 
@@ -40,7 +42,7 @@ theorem Gamma_shift_mul_polyP {r k : ℕ} (hk : k ≤ r) {s : ℂ} (hs : (r : �
   have hc' : s - (((r - k : ℕ) : ℂ)) = s - r + k := by rw [Nat.cast_sub hk]; ring
   rwa [hc'] at h
 
-/-- **FF4-15.1, the identity on `σ > r`** (no RH): the classical form of `Gamma_mul_PhiR_split`. -/
+
 theorem PhiR_eq_explicit' {r : ℕ} (hr : 2 ≤ r) {s : ℂ} (hs : (r : ℝ) < s.re) :
     PhiR r s = ((r : ℂ) - 1) * ((r : ℂ) - 2) / 2 / ((r - 1).factorial : ℂ) * riemannZeta (s - r + 1) +
       (r : ℂ) * ((r : ℂ) - 2) / polyP (r - 1) s *

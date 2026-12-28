@@ -1,14 +1,11 @@
-import GoldbachBoundaries.Phi2.Proof.M2Explicit
+module
 
-/-!
-# A4-13, M3 base: the pair summability used by the M3 and M4 fills
+public import GoldbachBoundaries.Phi2.Proof.M2Explicit
 
-`summable_norm_pair` is a real lemma of M3 (`PHI2-PLAN.md` §3) that the fills of `integral_zeroSum_sq`,
-`tendsto_eta_cauchyT` and `pairAtom_eq_two_tsum` use, so it sits here, before them; `M3Radial` imports those fills.
-Statement and proof unchanged from the skeleton.
--/
 
-noncomputable section
+
+
+public noncomputable section
 
 open Complex Filter Topology Set Metric MeasureTheory Asymptotics
 
